@@ -207,6 +207,32 @@
 .processo h3 { font-weight: 700; font-size: 1.2rem; line-height: 1.3; }
 .fecho { background: var(--madeira); color: #fff; padding: clamp(4rem, 9vw, 8rem) var(--lado); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; }
 
+/* projetos: o armário em 3D */
+.closet { position: relative; height: calc(var(--telas) * 88vh + 100vh); background: var(--papel); }
+.closet--espera { height: 100vh; }
+.closet__palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.closet__tela { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .7s; }
+.closet[data-pronto="true"] .closet__tela { opacity: 1; }
+.closet__titulo { position: absolute; left: var(--lado); top: 50%; translate: 0 -50%; width: min(34vw, 30rem); display: grid; gap: 1.3rem; justify-items: start; }
+.closet__titulo h1 { font-size: clamp(2.8rem, 5.4vw, 5.6rem); }
+.closet__titulo p { font-size: 1.15rem; max-width: 28ch; }
+.closet__ficha { position: absolute; inset: 0 auto 0 0; width: min(46vw, 44rem); display: flex; align-items: center; padding: 6rem var(--lado); color: #fff; pointer-events: none; background: linear-gradient(90deg, rgb(20 13 8 / .93) 30%, rgb(20 13 8 / .6) 66%, transparent); opacity: 0; transition: opacity .5s; }
+.closet__ficha[data-ativa="true"] { opacity: 1; }
+.closet__ficha > div { max-width: 23rem; animation: gaveta .7s var(--sai); }
+.closet__ficha[data-ativa="true"] button { pointer-events: auto; }
+.closet__ficha p { margin-top: .9rem; }
+.closet__ficha .closet__ambiente { color: #ffd9a3; font-weight: 600; margin-top: .5rem; }
+.closet__ficha .botao { margin-top: 1.8rem; }
+.closet__rodape { position: absolute; inset: auto var(--lado) 1.3rem; display: flex; align-items: center; gap: 1rem; background: var(--tinta); color: #fff; border-radius: 2px; overflow: hidden; }
+.closet__nomes { display: flex; flex: 1; overflow-x: auto; scrollbar-width: none; }
+.closet__nomes button, .closet__lista { padding: .85rem 1.05rem 1rem; font-weight: 550; font-size: .95rem; white-space: nowrap; transition: color .3s; }
+.closet__rodape button:hover, .closet__nomes [aria-current] { color: #ffd9a3; }
+.closet__nomes [aria-current] { font-weight: 700; }
+.closet__rodape :focus-visible { outline-color: #ffd9a3; outline-offset: -4px; }
+.closet__setas { display: none; }
+.closet__fita { position: absolute; inset: auto 0 0; height: 3px; background: rgb(255 255 255 / .22); }
+.closet__fita div { height: 100%; background: #ffd9a3; transform: scaleX(0); transform-origin: left; }
+
 /* projetos */
 .filtro { display: flex; flex-wrap: wrap; gap: .5rem; }
 .filtro button { padding: .65rem 1.1rem; border-radius: 2px; background: var(--papel-2); font-weight: 600; transition: background-color .3s, color .3s; }
@@ -347,6 +373,11 @@
   .travessia__fita { grid-column: 1 / -1; grid-row: 1; margin: 0; }
   .travessia__titulo { bottom: 7.5rem; }
 
+  .closet { height: calc(var(--telas) * 78vh + 100vh); }
+  .closet__nomes { display: none; }
+  .closet__setas { display: flex; flex: 1; }
+  .closet__setas button { width: 3.2rem; height: 3.2rem; display: grid; place-items: center; }
+
   .vitrine, .convite, .espaco-capa, .espaco-historia, .processo, .colecoes__palco, .clausulas section, .perguntas, .contato, .projeto__grade { grid-template-columns: minmax(0, 1fr); }
   .vitrine .movel { order: -1; }
   .espaco-capa .foto { order: -1; max-height: 58svh; }
@@ -384,4 +415,12 @@
   .trena__fita i { clip-path: none; }
   .lista__foto i { display: none; }
   ::view-transition-new(root) { animation: none; }
+}
+
+@media (max-aspect-ratio: 19/20) {
+  .closet__titulo { top: 6.2rem; translate: none; width: auto; right: var(--lado); gap: .9rem; }
+  .closet__titulo h1 { font-size: clamp(2.5rem, 11.5vw, 5rem); }
+  .closet__ficha { inset: auto 0 0; width: auto; align-items: flex-end; padding: 6rem var(--lado) 6.2rem; background: linear-gradient(transparent, rgb(20 13 8 / .94) 38%); }
+  .closet__ficha p { margin-top: .5rem; }
+  .closet__ficha .botao { margin-top: 1.1rem; }
 }

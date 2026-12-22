@@ -85,7 +85,7 @@ export default function App() {
           <HomePage onNavegar={navegar} onProjeto={abrirProjeto} />
         )}
         {pagina === 'espaco' && <EspacoPage onNavegar={navegar} />}
-        {pagina === 'projetos' && <ProjetosPage onAbrir={abrirProjeto} />}
+        {pagina === 'projetos' && <ProjetosPage aberto={projeto} onAbrir={abrirProjeto} onNavegar={navegar} />}
         {pagina === 'colecoes' && (
           <ColecoesPage onPedir={(c) => pedir(`Montei uma combinação no site: ${c}.`)} />
         )}

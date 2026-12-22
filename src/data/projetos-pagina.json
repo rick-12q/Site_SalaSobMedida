@@ -1,7 +1,16 @@
 {
-  "titulo": "Projetos entregues, casa por casa.",
+  "titulo": "Entre no armário.",
+  "descricao": "Cada canto guarda um projeto que já está na casa de alguém.",
+  "entrar": "Abrir as portas",
+  "verLista": "Ver em lista",
+  "voltarArmario": "Voltar para o armário",
+  "tituloLista": "Projetos entregues, casa por casa.",
   "filtroTodos": "Todos",
   "verProjeto": "Ver o projeto",
   "fechar": "Fechar",
-  "botao": "Quero algo assim"
+  "botao": "Quero algo assim",
+  "final": {
+    "titulo": "O próximo canto pode ser o da sua casa.",
+    "botao": "Agendar uma visita"
+  }
 }

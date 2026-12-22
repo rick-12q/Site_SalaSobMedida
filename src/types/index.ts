@@ -72,7 +72,11 @@ export interface ProjetoItem {
   mostrarNaHome: boolean;
 }
 
-export interface ProjetosPagina { titulo: string; filtroTodos: string; verProjeto: string; fechar: string; botao: string }
+export interface ProjetosPagina {
+  titulo: string; descricao: string; entrar: string; verLista: string; voltarArmario: string; tituloLista: string;
+  filtroTodos: string; verProjeto: string; fechar: string; botao: string;
+  final: { titulo: string; botao: string };
+}
 
 export interface Acabamento {
   nome: string;

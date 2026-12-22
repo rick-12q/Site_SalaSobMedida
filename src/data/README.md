@@ -11,7 +11,7 @@ Tudo o que é texto, foto, projeto ou acabamento está nesta pasta. Você não p
 | Página O espaço | `espaco.json` |
 | Prazo, garantias e perguntas | `politica.json` |
 | Textos do formulário | `contato.json` |
-| Título e botões da página Projetos | `projetos-pagina.json` |
+| Textos da página Projetos (o armário) | `projetos-pagina.json` |
 
 ## Adicionar um projeto
 
@@ -37,10 +37,10 @@ Tudo o que é texto, foto, projeto ou acabamento está nesta pasta. Você não p
 }
 ```
 
-- **`fotos`**: a primeira é a capa. A `descricao` é lida para quem não enxerga a imagem.
+- **`fotos`**: as três primeiras aparecem no armário, e a primeira é a maior. Use fotos quadradas. A `descricao` é lida para quem não enxerga a imagem.
 - **`video`** (opcional): arquivo `.mp4` em `public/videos` ou um endereço `https`. Aparece depois da primeira foto e toca sem som. Prefira até 10 MB. Sem vídeo, apague a linha.
-- **`ambiente`**: um nome novo cria um filtro novo na página.
-- **`acabamentoDaPorta`**: qualquer nome da lista de `colecoes.json`.
+- **`ambiente`**: aparece na ficha do projeto. Um nome novo cria um filtro novo na versão em lista.
+- **`acabamentoDaPorta`**: qualquer nome da lista de `colecoes.json`. Veste as gavetas do canto do projeto e a porta dele na home.
 - **`mostrarNaHome`**: `false` deixa o projeto só na página Projetos. A home mostra até a `quantidade` definida em `home.json`, no bloco `armario`.
 - **`rascunho`**: `true` esconde o projeto sem apagar.
 
