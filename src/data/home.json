@@ -8,98 +8,152 @@
     "convite": "Role para entrar",
     "cenas": [
       {
-        "imagem": "/fotos/loja-neon.webp",
-        "alt": "Fachada interna da loja com o letreiro luminoso da Sala Sob Medida e a cozinha do showroom ao fundo",
-        "legenda": "Nossa loja",
-        "inicio": {
-          "largo": [
-            0.5,
-            0.42
-          ],
-          "alto": [
-            0.34,
-            0.5
+        "video": "fachada",
+        "legenda": "Rua Borba Gato, 354",
+        "alt": "Fachada da loja, branca e grafite, com o móvel da marca na parede",
+        "topo": 0.38,
+        "foco": [
+          0.5,
+          0.97
+        ],
+        "passagem": "porta",
+        "porta": [
+          0.735,
+          1.02,
+          0.905,
+          1.42
+        ],
+        "alvo": {
+          "x": 0.82,
+          "y": 1.2,
+          "escala": 0.24
+        }
+      },
+      {
+        "video": "corredor",
+        "legenda": "Pode entrar",
+        "alt": "Corredor de entrada com portão branco",
+        "topo": 0.5,
+        "foco": [
+          0.5,
+          0.96
+        ],
+        "passagem": "aproximar",
+        "alvo": {
+          "x": 0.52,
+          "y": 1.035,
+          "escala": 0.33,
+          "em": [
+            0.64,
+            1.0
           ]
-        },
-        "alvo": {
-          "x": 0.319,
-          "y": 0.538,
-          "escala": 0.51
-        },
-        "passagem": "aproximar"
+        }
       },
       {
-        "imagem": "/fotos/loja-cozinha.webp",
-        "alt": "Cozinha do showroom com armários verde-sálvia e azulejo branco",
-        "legenda": "A cozinha do showroom",
-        "alvo": {
-          "x": 0.665,
-          "y": 0.1,
-          "escala": 0.33
-        },
+        "video": "sala",
+        "legenda": "A gente acende a luz",
+        "alt": "Sala com estante de nichos e banco de canto",
+        "topo": 0.1,
+        "foco": [
+          0.5,
+          0.62
+        ],
         "passagem": "porta",
         "porta": [
-          0.497,
+          0.665,
+          0.71,
+          0.82,
+          0.95
+        ],
+        "alvo": {
+          "x": 0.745,
+          "y": 0.83,
+          "escala": 0.17
+        }
+      },
+      {
+        "video": "arco",
+        "legenda": "Sala de jantar",
+        "alt": "Sala de jantar vista através de um arco",
+        "topo": 0.35,
+        "foco": [
+          0.5,
+          0.85
+        ],
+        "passagem": "porta",
+        "porta": [
           0.0,
-          0.838,
-          0.175
-        ]
+          0.0,
+          0.61,
+          1.78
+        ],
+        "alvo": {
+          "x": 0.33,
+          "y": 0.85,
+          "escala": 0.56
+        }
       },
       {
-        "imagem": "/fotos/cozinha-sonhos-1.webp",
-        "alt": "Cozinha planejada com ilha de madeira, torre de eletros e armários claros",
-        "legenda": "Cozinha dos sonhos",
-        "projeto": "cozinha-dos-sonhos",
+        "video": "jantar",
+        "legenda": "Sala de jantar",
+        "alt": "Mesa azul, treliça na parede e cozinha ao fundo",
+        "topo": 0.25,
+        "foco": [
+          0.5,
+          0.72
+        ],
+        "passagem": "aproximar",
         "alvo": {
-          "x": 0.761,
-          "y": 0.51,
-          "escala": 0.35
-        },
-        "passagem": "aproximar"
+          "x": 0.32,
+          "y": 0.735,
+          "escala": 0.31,
+          "em": [
+            0.3,
+            1.5
+          ]
+        }
       },
       {
-        "imagem": "/fotos/cozinha-sonhos-2.webp",
-        "alt": "Bancada da mesma cozinha vista de perto, com LED sob os armários",
-        "legenda": "Cozinha dos sonhos",
-        "projeto": "cozinha-dos-sonhos",
-        "alvo": {
-          "x": 0.725,
-          "y": 0.265,
-          "escala": 0.33
-        },
+        "video": "cozinha",
+        "legenda": "Cozinha",
+        "alt": "Armário com vidro, cuba e treliça azul",
+        "topo": 0.5,
+        "foco": [
+          0.5,
+          1.0
+        ],
         "passagem": "porta",
         "porta": [
-          0.47,
-          0.175,
-          0.982,
-          0.357
-        ]
+          0.03,
+          0.86,
+          0.4,
+          1.1
+        ],
+        "alvo": {
+          "x": 0.215,
+          "y": 0.98,
+          "escala": 0.36
+        }
       },
       {
-        "imagem": "/fotos/sala-revista-1.webp",
-        "alt": "Sala com painel ripado que sobe da parede para o teto, iluminado por linhas de LED",
-        "legenda": "Sala de revista",
-        "projeto": "sala-de-revista",
+        "video": "lavabo",
+        "legenda": "Lavabo",
+        "alt": "Forro de madeira treliçada com luz",
+        "topo": 0.1,
+        "foco": [
+          0.5,
+          0.62
+        ],
+        "passagem": "luz",
         "alvo": {
-          "x": 0.638,
-          "y": 0.507,
-          "escala": 0.42
-        },
-        "passagem": "aproximar"
-      },
-      {
-        "imagem": "/fotos/sala-revista-2.webp",
-        "alt": "Mesa de jantar junto à janela, com vista para a cidade",
-        "legenda": "Sala de revista",
-        "projeto": "sala-de-revista",
-        "alvo": {
-          "x": 0.73,
-          "y": 0.52,
+          "x": 0.47,
+          "y": 0.45,
           "escala": 0.3
-        },
-        "passagem": "luz"
+        }
       }
-    ]
+    ],
+    "pular": "Pular a visita",
+    "verProjeto": "Ver o projeto"
   },
   "abertura": {
     "titulo": "Dois arquitetos fundaram a loja. A equipe projeta, mede, acompanha a fábrica e supervisiona a montagem.",
@@ -108,11 +162,12 @@
   "armario": {
     "titulo": "Abra as portas",
     "descricao": "Cada porta guarda um projeto entregue.",
-    "link": "Ver todos os projetos"
+    "link": "Ver todos os projetos",
+    "quantidade": 6
   },
   "acabamentos": {
-    "titulo": "Seis combinações para começar",
-    "descricao": "São 35 acabamentos. Troque os do móvel e veja o que conversa com a sua casa.",
+    "titulo": "Combinações para começar",
+    "descricao": "Troque os acabamentos do móvel e veja o que conversa com a sua casa.",
     "link": "Montar a minha combinação"
   },
   "contato": {
@@ -120,6 +175,7 @@
     "descricao": "No escritório você compara os acabamentos lado a lado, com a peça na mão.",
     "botao": "Agendar uma visita",
     "imagem": "/fotos/loja-amostras.webp",
-    "imagemAlt": "Mesa de atendimento da loja com amostras de MDF, pedra e puxadores"
-  }
+    "imagemAlt": "Amostras de MDF da loja, com o nome de cada acabamento na etiqueta"
+  },
+  "politicaLink": "Ler a política da loja"
 }

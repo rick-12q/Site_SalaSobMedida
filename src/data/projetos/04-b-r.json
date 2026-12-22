@@ -1,0 +1,22 @@
+{
+  "titulo": "B&R",
+  "ambiente": "Casa completa",
+  "resumo": "A casa inteira de um casal que trocou a capital pelo interior.",
+  "texto": [
+    "Demandas claras desde o início permitiram desenhar a casa completa, com a cozinha como centro.",
+    "Na sala, o revestimento 3D da parede da TV já existia. Decidimos não fazer painel e valorizar o que estava lá."
+  ],
+  "acabamentoDaPorta": "Amêndola",
+  "fotos": [
+    {
+      "arquivo": "/fotos/br-1.webp",
+      "descricao": "Rack de madeira com frentes claras visto em perspectiva"
+    },
+    {
+      "arquivo": "/fotos/br-2.webp",
+      "descricao": "Móvel suspenso de canto curvo"
+    }
+  ],
+  "mostrarNaHome": true,
+  "rascunho": false
+}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import type { Acabamento, ColecoesData, HomeData, PageId, PoliticaData, ProjetoItem } from '../types';
+import type { PageId } from '../types';
+import { acabamento, colecoes, home as dados, nomes, politica, projetos } from '../lib/conteudo';
 import { Travessia } from '../components/Travessia';
 import { Armario } from '../components/Armario';
 import { Movel, pintura } from '../components/Movel';
@@ -7,20 +8,14 @@ import { Trena } from '../components/Trena';
 import { Foto } from '../components/Foto';
 import { useVisto } from '../hooks/useVisto';
 
-interface Props {
-  dados: HomeData;
-  projetos: ProjetoItem[];
-  colecoes: ColecoesData;
-  politica: PoliticaData;
-  onNavegar: (p: PageId) => void;
-  onProjeto: (id: string) => void;
-}
+interface Props { onNavegar: (p: PageId) => void; onProjeto: (id: string) => void }
 
-export function HomePage({ dados, projetos, colecoes, politica, onNavegar, onProjeto }: Props) {
-  const [combo, setCombo] = useState(5);
+const naHome = projetos.filter((p) => p.mostrarNaHome).slice(0, dados.armario.quantidade);
+
+export function HomePage({ onNavegar, onProjeto }: Props) {
+  const [combo, setCombo] = useState(colecoes.combinacoes.length - 1);
   const { ref, visto } = useVisto<HTMLElement>('0px 0px -30% 0px');
-  const cor = (nome: string) => colecoes.acabamentos.find((a) => a.nome === nome) as Acabamento;
-  const [corpo, portas, gavetas] = colecoes.combinacoes[combo].map(cor);
+  const [corpo, portas, gavetas] = nomes(colecoes.combinacoes[combo]).map(acabamento);
 
   return (
     <>
@@ -40,7 +35,7 @@ export function HomePage({ dados, projetos, colecoes, politica, onNavegar, onPro
           <h2>{dados.armario.titulo}</h2>
           <p>{dados.armario.descricao}</p>
         </header>
-        <Armario projetos={projetos} onAbrir={onProjeto} />
+        <Armario projetos={naHome} onAbrir={onProjeto} />
         <button type="button" className="ligacao" onClick={() => onNavegar('projetos')}>{dados.armario.link}</button>
       </section>
 
@@ -49,10 +44,10 @@ export function HomePage({ dados, projetos, colecoes, politica, onNavegar, onPro
           <h2>{dados.acabamentos.titulo}</h2>
           <p>{dados.acabamentos.descricao}</p>
           <div className="combos" role="group" aria-label="Combinações">
-            {colecoes.combinacoes.map((c, i) => (
-              <button key={c.join()} type="button" aria-pressed={combo === i} onClick={() => setCombo(i)}>
+            {colecoes.combinacoes.map(nomes).map((c, i) => (
+              <button key={i} type="button" aria-pressed={combo === i} onClick={() => setCombo(i)}>
                 <span className="combos__cores" aria-hidden="true">
-                  {c.map((n) => <i key={n} style={pintura(cor(n))} />)}
+                  {c.map((n) => <i key={n} style={pintura(acabamento(n))} />)}
                 </span>
                 {c.join(', ')}
               </button>
@@ -66,7 +61,7 @@ export function HomePage({ dados, projetos, colecoes, politica, onNavegar, onPro
       <section className="bloco">
         <header className="bloco__topo">
           <h2>{politica.titulo}</h2>
-          <button type="button" className="ligacao" onClick={() => onNavegar('politica')}>Ler a política da loja</button>
+          <button type="button" className="ligacao" onClick={() => onNavegar('politica')}>{dados.politicaLink}</button>
         </header>
         <Trena marcos={politica.marcos} />
       </section>

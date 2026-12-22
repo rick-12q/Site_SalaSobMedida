@@ -1,9 +1,10 @@
-import type { PageId, PoliticaData } from '../types';
+import type { PageId } from '../types';
+import { politica as dados } from '../lib/conteudo';
 import { Trena } from '../components/Trena';
 
-interface Props { dados: PoliticaData; onNavegar: (p: PageId) => void }
+interface Props { onNavegar: (p: PageId) => void }
 
-export function PoliticaPage({ dados, onNavegar }: Props) {
+export function PoliticaPage({ onNavegar }: Props) {
   return (
     <div className="pagina">
       <header className="pagina__topo">
@@ -20,7 +21,7 @@ export function PoliticaPage({ dados, onNavegar }: Props) {
         ))}
       </div>
       <section className="perguntas">
-        <h2>Perguntas comuns</h2>
+        <h2>{dados.tituloPerguntas}</h2>
         <div>
           {dados.perguntas.map((p) => (
             <details key={p.pergunta}>
@@ -28,7 +29,7 @@ export function PoliticaPage({ dados, onNavegar }: Props) {
               <p>{p.resposta}</p>
             </details>
           ))}
-          <button type="button" className="ligacao" onClick={() => onNavegar('contato')}>Tenho outra pergunta</button>
+          <button type="button" className="ligacao" onClick={() => onNavegar('contato')}>{dados.outraPergunta}</button>
         </div>
       </section>
     </div>

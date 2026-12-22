@@ -1,0 +1,30 @@
+{
+  "titulo": "G&F",
+  "ambiente": "Cozinhas",
+  "resumo": "Cozinha social de base branca, feita para conversar com a sala.",
+  "texto": [
+    "Uma cozinha leve e prática, com base branca, puxadores discretos e decoração sutil.",
+    "O projeto nasceu da parceria com os moradores, ouvidos do começo ao fim."
+  ],
+  "acabamentoDaPorta": "Sálvia",
+  "fotos": [
+    {
+      "arquivo": "/fotos/gf-2.webp",
+      "descricao": "Balcão branco com banquetas de fibra e cozinha ao fundo"
+    },
+    {
+      "arquivo": "/fotos/gf-1.webp",
+      "descricao": "Bancada preta com armários brancos de puxador redondo"
+    },
+    {
+      "arquivo": "/fotos/gf-3.webp",
+      "descricao": "Balcão com nicho para eletros e portas em moldura"
+    },
+    {
+      "arquivo": "/fotos/gf-4.webp",
+      "descricao": "Detalhe das gavetas e dos puxadores pretos"
+    }
+  ],
+  "mostrarNaHome": true,
+  "rascunho": false
+}

@@ -1,0 +1,21 @@
+{
+  "titulo": "Conte o que falta na sua casa.",
+  "nome": "Seu nome",
+  "erroNome": "Escreva seu nome para a gente saber com quem está falando.",
+  "pergunta": "Para qual ambiente?",
+  "ambientes": [
+    "Sala",
+    "Cozinha",
+    "Dormitório",
+    "Escritório",
+    "Banheiro",
+    "Área gourmet",
+    "Casa completa"
+  ],
+  "mensagem": "Conte um pouco mais, se quiser",
+  "botao": "Continuar no WhatsApp",
+  "nota": "Abre uma conversa com a mensagem pronta. Você revisa antes de enviar.",
+  "tituloLoja": "Loja",
+  "mapa": "Abrir no mapa",
+  "tituloDireto": "Direto"
+}

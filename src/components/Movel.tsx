@@ -4,13 +4,21 @@ import { arquivo } from '../lib/util';
 export type Parte = 'corpo' | 'portas' | 'gavetas';
 
 export const pintura = (a: Acabamento): React.CSSProperties => ({
-  backgroundColor: a.hex,
+  backgroundColor: a.cor,
   backgroundImage:
-    a.textura === 'madeira' ? `url(${arquivo('/texturas/veio-madeira.webp')})`
-    : a.textura === 'pedra' ? `url(${arquivo('/texturas/veio-pedra.webp')})`
-    : a.textura === 'brilho' ? 'linear-gradient(115deg, rgb(255 255 255 / .34), rgb(255 255 255 / 0) 42%)'
+    a.foto ? `url(${arquivo(a.foto)})`
+    : a.tipo === 'madeira' ? `url(${arquivo('/texturas/veio-madeira.webp')})`
+    : a.tipo === 'pedra' ? `url(${arquivo('/texturas/veio-pedra.webp')})`
+    : a.tipo === 'brilho' ? 'linear-gradient(115deg, rgb(255 255 255 / .34), rgb(255 255 255 / 0) 42%)'
     : 'none',
+  ...(a.foto ? { backgroundSize: 'cover', backgroundBlendMode: 'normal' } : {}),
 });
+
+/** Verdadeiro quando o acabamento pede letra branca por cima. */
+export const escuro = (a: Acabamento) => {
+  const n = parseInt(a.cor.replace('#', ''), 16);
+  return ((n >> 16) & 255) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114 < 126;
+};
 
 interface Props { cores: Record<Parte, Acabamento>; ativa?: Parte; onParte?: (p: Parte) => void }
 

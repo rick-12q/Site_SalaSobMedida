@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import type { Acabamento, ColecoesData } from '../types';
+import { acabamento, colecoes, nomes as listar } from '../lib/conteudo';
 import { Movel, pintura, type Parte } from '../components/Movel';
 
-interface Props { dados: ColecoesData; onPedir: (assunto: string) => void }
+interface Props { onPedir: (assunto: string) => void }
 
 const PARTES: { id: Parte; nome: string }[] = [
   { id: 'corpo', nome: 'Corpo' },
@@ -10,18 +10,18 @@ const PARTES: { id: Parte; nome: string }[] = [
   { id: 'gavetas', nome: 'Gavetas' },
 ];
 
-export function ColecoesPage({ dados, onPedir }: Props) {
-  const cor = (nome: string) => dados.acabamentos.find((a) => a.nome === nome) as Acabamento;
+export function ColecoesPage({ onPedir }: Props) {
+  const { pagina, acabamentos, combinacoes } = colecoes;
   const [parte, setParte] = useState<Parte>('portas');
-  const [nomes, setNomes] = useState<string[]>(dados.combinacoes[5]);
-  const cores = { corpo: cor(nomes[0]), portas: cor(nomes[1]), gavetas: cor(nomes[2]) };
+  const [nomes, setNomes] = useState<string[]>(listar(combinacoes[combinacoes.length - 1]));
+  const cores = { corpo: acabamento(nomes[0]), portas: acabamento(nomes[1]), gavetas: acabamento(nomes[2]) };
   const indice = PARTES.findIndex((p) => p.id === parte);
 
   return (
     <div className="pagina colecoes">
       <header className="pagina__topo">
-        <h1>{dados.titulo}</h1>
-        <p>{dados.descricao}</p>
+        <h1>{pagina.titulo}</h1>
+        <p>{pagina.descricao}</p>
       </header>
 
       <div className="colecoes__palco">
@@ -38,7 +38,7 @@ export function ColecoesPage({ dados, onPedir }: Props) {
         </div>
 
         <div className="amostras" role="group" aria-label={`Acabamento para ${PARTES[indice].nome.toLowerCase()}`}>
-          {dados.acabamentos.map((a) => (
+          {acabamentos.map((a) => (
             <button
               key={a.nome}
               type="button"
@@ -53,16 +53,16 @@ export function ColecoesPage({ dados, onPedir }: Props) {
       </div>
 
       <div className="colecoes__acao">
-        <p>{dados.aviso}</p>
+        <p>{pagina.aviso}</p>
         <button type="button" className="botao" onClick={() => onPedir(`corpo em ${nomes[0]}, portas em ${nomes[1]} e gavetas em ${nomes[2]}`)}>
-          Pedir esta combinação
+          {pagina.botao}
         </button>
       </div>
 
       <section className="prontas">
-        <h2>Combinações da loja</h2>
+        <h2>{pagina.tituloCombinacoes}</h2>
         <ul>
-          {dados.combinacoes.map((c) => (
+          {combinacoes.map(listar).map((c) => (
             <li key={c.join()}>
               <button
                 type="button"
@@ -72,7 +72,7 @@ export function ColecoesPage({ dados, onPedir }: Props) {
                   document.querySelector('.colecoes__palco')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }}
               >
-                <span aria-hidden="true">{c.map((n) => <i key={n} style={pintura(cor(n))} />)}</span>
+                <span aria-hidden="true">{c.map((n) => <i key={n} style={pintura(acabamento(n))} />)}</span>
                 {c.join(', ')}
               </button>
             </li>

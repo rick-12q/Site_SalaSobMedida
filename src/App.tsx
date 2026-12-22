@@ -1,12 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import siteJson from './data/site.json';
-import homeJson from './data/home.json';
-import espacoJson from './data/espaco.json';
-import projetosJson from './data/projetos.json';
-import colecoesJson from './data/colecoes.json';
-import politicaJson from './data/politica.json';
-import type { ColecoesData, EspacoData, HomeData, PageId, PoliticaData, ProjetoItem, SiteData } from './types';
+import type { PageId } from './types';
 import { Topo } from './components/Topo';
 import { Rodape } from './components/Rodape';
 import { ProjetoDialogo } from './components/ProjetoDialogo';
@@ -17,13 +11,7 @@ import { ColecoesPage } from './pages/ColecoesPage';
 import { PoliticaPage } from './pages/PoliticaPage';
 import { ContatoPage } from './pages/ContatoPage';
 import { menosMovimento } from './lib/util';
-
-const site = siteJson as SiteData;
-const home = homeJson as HomeData;
-const espaco = espacoJson as EspacoData;
-const projetos = projetosJson as ProjetoItem[];
-const colecoes = colecoesJson as ColecoesData;
-const politica = politicaJson as PoliticaData;
+import { projetos, site } from './lib/conteudo';
 
 const lerRota = (): { pagina: PageId; projeto: string | null } => {
   const [p, item] = window.location.hash.replace('#', '').toLowerCase().split('/');
@@ -94,15 +82,15 @@ export default function App() {
       <Topo site={site} pagina={pagina} onNavegar={navegar} />
       <main id="conteudo" ref={principal} tabIndex={-1}>
         {pagina === 'home' && (
-          <HomePage dados={home} projetos={projetos} colecoes={colecoes} politica={politica} onNavegar={navegar} onProjeto={abrirProjeto} />
+          <HomePage onNavegar={navegar} onProjeto={abrirProjeto} />
         )}
-        {pagina === 'espaco' && <EspacoPage dados={espaco} onNavegar={navegar} />}
-        {pagina === 'projetos' && <ProjetosPage projetos={projetos} onAbrir={abrirProjeto} />}
+        {pagina === 'espaco' && <EspacoPage onNavegar={navegar} />}
+        {pagina === 'projetos' && <ProjetosPage onAbrir={abrirProjeto} />}
         {pagina === 'colecoes' && (
-          <ColecoesPage dados={colecoes} onPedir={(c) => pedir(`Montei uma combinação no site: ${c}.`)} />
+          <ColecoesPage onPedir={(c) => pedir(`Montei uma combinação no site: ${c}.`)} />
         )}
-        {pagina === 'politica' && <PoliticaPage dados={politica} onNavegar={navegar} />}
-        {pagina === 'contato' && <ContatoPage site={site} assunto={assunto} />}
+        {pagina === 'politica' && <PoliticaPage onNavegar={navegar} />}
+        {pagina === 'contato' && <ContatoPage assunto={assunto} />}
       </main>
       <Rodape site={site} onNavegar={navegar} />
       <ProjetoDialogo

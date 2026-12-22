@@ -1,0 +1,1 @@
+Fotos de amostras reais (.webp ou .jpg). Use em colecoes.json: "foto": "/texturas/nome.webp"

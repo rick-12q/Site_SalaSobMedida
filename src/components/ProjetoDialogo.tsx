@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { ProjetoItem } from '../types';
+import { projetosPagina as textos } from '../lib/conteudo';
 import { Foto } from './Foto';
 
 interface Props { projeto: ProjetoItem | null; onFechar: () => void; onPedir: (titulo: string) => void }
@@ -42,22 +43,22 @@ export function ProjetoDialogo({ projeto, onFechar, onPedir }: Props) {
       {projeto && (
         <div className="projeto__grade" key={projeto.id}>
           <div className="projeto__texto">
-            <button type="button" className="projeto__fechar" onClick={() => ref.current?.close()}>Fechar</button>
+            <button type="button" className="projeto__fechar" onClick={() => ref.current?.close()}>{textos.fechar}</button>
             <div>
               <h2 id="projeto-titulo">{projeto.titulo}</h2>
-              <p className="projeto__categoria">{projeto.categoria}</p>
-              {projeto.descricao.map((p) => <p key={p}>{p}</p>)}
+              <p className="projeto__categoria">{projeto.ambiente}</p>
+              {projeto.texto.map((p) => <p key={p}>{p}</p>)}
             </div>
-            <button type="button" className="botao botao--claro" onClick={() => onPedir(projeto.titulo)}>Quero algo assim</button>
+            <button type="button" className="botao botao--claro" onClick={() => onPedir(projeto.titulo)}>{textos.botao}</button>
           </div>
           <div className="projeto__fotos">
             <div className="projeto__trilho" ref={trilho} tabIndex={0} role="group" aria-label={`Fotos do projeto ${projeto.titulo}`}>
-              {projeto.galeria.map((f, i) => <Foto key={f.src} src={f.src} alt={f.alt} prioridade={i === 0} />)}
+              {projeto.fotos.map((f, i) => <Foto key={f.arquivo} src={f.arquivo} alt={f.descricao} prioridade={i === 0} />)}
             </div>
-            <div className="projeto__setas">
+            {projeto.fotos.length > 1 && <div className="projeto__setas">
               <button type="button" onClick={() => andar(-1)} aria-label="Foto anterior"><ArrowLeft /></button>
               <button type="button" onClick={() => andar(1)} aria-label="Próxima foto"><ArrowRight /></button>
-            </div>
+            </div>}
           </div>
         </div>
       )}

@@ -1,0 +1,26 @@
+{
+  "titulo": "Sala de revista",
+  "ambiente": "Salas",
+  "resumo": "O ripado sobe a parede, vira no teto e aquece a sala inteira.",
+  "texto": [
+    "A ideia era devolver vida a uma sala que merecia mais. O painel ripado se estende até o teto e dá altura e ordem ao ambiente.",
+    "A marcenaria respeita a arquitetura que já existia. As portas somem dentro do painel."
+  ],
+  "acabamentoDaPorta": "Grafite",
+  "fotos": [
+    {
+      "arquivo": "/fotos/sala-revista-1.webp",
+      "descricao": "Sala com painel ripado contínuo da parede ao teto"
+    },
+    {
+      "arquivo": "/fotos/sala-revista-2.webp",
+      "descricao": "Mesa de jantar junto à janela"
+    },
+    {
+      "arquivo": "/fotos/sala-revista-3.webp",
+      "descricao": "Encontro do painel de madeira com a porta embutida"
+    }
+  ],
+  "mostrarNaHome": true,
+  "rascunho": false
+}

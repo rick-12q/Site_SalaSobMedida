@@ -1,0 +1,26 @@
+{
+  "titulo": "Cozinha dos sonhos",
+  "ambiente": "Cozinhas",
+  "resumo": "Uma ilha que organiza o trabalho e a conversa sem travar a circulação.",
+  "texto": [
+    "O pedido era uma ilha central que juntasse preparo e convivência sem comprometer a passagem. Depois de estudar vários layouts, chegamos ao equilíbrio.",
+    "A cozinha ganhou torre de eletros, iluminação em LED, portas de vidro reflecta e armazenamento até o teto."
+  ],
+  "acabamentoDaPorta": "Noce",
+  "fotos": [
+    {
+      "arquivo": "/fotos/cozinha-sonhos-1.webp",
+      "descricao": "Cozinha com ilha central de madeira e armários claros"
+    },
+    {
+      "arquivo": "/fotos/cozinha-sonhos-2.webp",
+      "descricao": "Bancada preta com LED e portas de vidro refletivo"
+    },
+    {
+      "arquivo": "/fotos/cozinha-sonhos-3.webp",
+      "descricao": "Detalhe da porta de vidro com copos iluminados"
+    }
+  ],
+  "mostrarNaHome": true,
+  "rascunho": false
+}

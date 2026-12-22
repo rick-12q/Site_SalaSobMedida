@@ -1,214 +1,54 @@
 {
-  "titulo": "Vista o móvel",
-  "descricao": "Escolha um acabamento para o corpo, um para as portas e um para as gavetas. São 35, combinados do jeito que você quiser.",
-  "aviso": "As cores na tela são aproximadas. Confira a amostra real na loja antes de decidir.",
-  "acabamentos": [
-    {
-      "nome": "Vero",
-      "hex": "#B8AB97",
-      "textura": "madeira"
-    },
-    {
-      "nome": "Preto Brilho",
-      "hex": "#141516",
-      "textura": "brilho"
-    },
-    {
-      "nome": "Noce",
-      "hex": "#8A5A38",
-      "textura": "madeira"
-    },
-    {
-      "nome": "Concreto",
-      "hex": "#A3A29D",
-      "textura": "pedra"
-    },
-    {
-      "nome": "Branco TX",
-      "hex": "#EFEFEB",
-      "textura": "fosco"
-    },
-    {
-      "nome": "Tijolo",
-      "hex": "#965A45",
-      "textura": "fosco"
-    },
-    {
-      "nome": "Nude",
-      "hex": "#CDBDAF",
-      "textura": "fosco"
-    },
-    {
-      "nome": "Mármore Carrara",
-      "hex": "#E6E5E1",
-      "textura": "pedra"
-    },
-    {
-      "nome": "Cinza Médio",
-      "hex": "#8B8E90",
-      "textura": "fosco"
-    },
-    {
-      "nome": "Azul",
-      "hex": "#2F4558",
-      "textura": "fosco"
-    },
-    {
-      "nome": "Taupe Brilho",
-      "hex": "#8D8075",
-      "textura": "brilho"
-    },
-    {
-      "nome": "Pérola",
-      "hex": "#E3DED2",
-      "textura": "fosco"
-    },
-    {
-      "nome": "Linho",
-      "hex": "#D3C8B7",
-      "textura": "madeira"
-    },
-    {
-      "nome": "Cinza Brilho",
-      "hex": "#A8ABAD",
-      "textura": "brilho"
-    },
-    {
-      "nome": "Amêndola",
-      "hex": "#C8B295",
-      "textura": "madeira"
-    },
-    {
-      "nome": "Tabaco",
-      "hex": "#6B4830",
-      "textura": "madeira"
-    },
-    {
-      "nome": "Pau-Ferro",
-      "hex": "#54392B",
-      "textura": "madeira"
-    },
-    {
-      "nome": "Grafite",
-      "hex": "#3D4144",
-      "textura": "fosco"
-    },
-    {
-      "nome": "Celeste",
-      "hex": "#8DA4B0",
-      "textura": "fosco"
-    },
-    {
-      "nome": "Areia",
-      "hex": "#D5C7AE",
-      "textura": "fosco"
-    },
-    {
-      "nome": "Sálvia",
-      "hex": "#75827A",
-      "textura": "fosco"
-    },
-    {
-      "nome": "Musgo",
-      "hex": "#4E5842",
-      "textura": "fosco"
-    },
-    {
-      "nome": "Freijó",
-      "hex": "#AE8050",
-      "textura": "madeira"
-    },
-    {
-      "nome": "Bambu",
-      "hex": "#CDB07F",
-      "textura": "madeira"
-    },
-    {
-      "nome": "Acácia",
-      "hex": "#9C6B42",
-      "textura": "madeira"
-    },
-    {
-      "nome": "Pedra Bronze",
-      "hex": "#7A6654",
-      "textura": "pedra"
-    },
-    {
-      "nome": "Nordic",
-      "hex": "#D9CDBA",
-      "textura": "madeira"
-    },
-    {
-      "nome": "Fendi",
-      "hex": "#B3A697",
-      "textura": "fosco"
-    },
-    {
-      "nome": "Carvalho",
-      "hex": "#B8925F",
-      "textura": "madeira"
-    },
-    {
-      "nome": "Marfim Friso",
-      "hex": "#E4DAC8",
-      "textura": "madeira"
-    },
-    {
-      "nome": "Rosé",
-      "hex": "#CFA79B",
-      "textura": "fosco"
-    },
-    {
-      "nome": "Nogueira",
-      "hex": "#6F4A33",
-      "textura": "madeira"
-    },
-    {
-      "nome": "Ébano",
-      "hex": "#2E2522",
-      "textura": "madeira"
-    },
-    {
-      "nome": "Beton",
-      "hex": "#8F8D87",
-      "textura": "pedra"
-    },
-    {
-      "nome": "Chumbo Friso",
-      "hex": "#4B4E51",
-      "textura": "madeira"
-    }
-  ],
+  "pagina": {
+    "titulo": "Vista o móvel",
+    "descricao": "Escolha um acabamento para o corpo, um para as portas e um para as gavetas, combinados do jeito que você quiser.",
+    "aviso": "As cores na tela são aproximadas. Confira a amostra real na loja antes de decidir.",
+    "botao": "Pedir esta combinação",
+    "tituloCombinacoes": "Combinações da loja"
+  },
   "combinacoes": [
-    [
-      "Noce",
-      "Cinza Médio",
-      "Grafite"
-    ],
-    [
-      "Amêndola",
-      "Linho",
-      "Celeste"
-    ],
-    [
-      "Pau-Ferro",
-      "Nude",
-      "Concreto"
-    ],
-    [
-      "Bambu",
-      "Azul",
-      "Beton"
-    ],
-    [
-      "Vero",
-      "Mármore Carrara",
-      "Tijolo"
-    ],
-    [
-      "Freijó",
-      "Sálvia",
-      "Marfim Friso"
-    ]
+    { "corpo": "Noce", "portas": "Cinza Médio", "gavetas": "Grafite" },
+    { "corpo": "Amêndola", "portas": "Linho", "gavetas": "Celeste" },
+    { "corpo": "Pau-Ferro", "portas": "Nude", "gavetas": "Concreto" },
+    { "corpo": "Bambu", "portas": "Azul", "gavetas": "Beton" },
+    { "corpo": "Vero", "portas": "Mármore Carrara", "gavetas": "Tijolo" },
+    { "corpo": "Freijó", "portas": "Sálvia", "gavetas": "Marfim Friso" }
+  ],
+  "acabamentos": [
+    { "nome": "Vero", "cor": "#B8AB97", "tipo": "madeira" },
+    { "nome": "Preto Brilho", "cor": "#141516", "tipo": "brilho" },
+    { "nome": "Noce", "cor": "#8A5A38", "tipo": "madeira" },
+    { "nome": "Concreto", "cor": "#A3A29D", "tipo": "pedra" },
+    { "nome": "Branco TX", "cor": "#EFEFEB", "tipo": "liso" },
+    { "nome": "Tijolo", "cor": "#965A45", "tipo": "liso" },
+    { "nome": "Nude", "cor": "#CDBDAF", "tipo": "liso" },
+    { "nome": "Mármore Carrara", "cor": "#E6E5E1", "tipo": "pedra" },
+    { "nome": "Cinza Médio", "cor": "#8B8E90", "tipo": "liso" },
+    { "nome": "Azul", "cor": "#2F4558", "tipo": "liso" },
+    { "nome": "Taupe Brilho", "cor": "#8D8075", "tipo": "brilho" },
+    { "nome": "Pérola", "cor": "#E3DED2", "tipo": "liso" },
+    { "nome": "Linho", "cor": "#D3C8B7", "tipo": "madeira" },
+    { "nome": "Cinza Brilho", "cor": "#A8ABAD", "tipo": "brilho" },
+    { "nome": "Amêndola", "cor": "#C8B295", "tipo": "madeira" },
+    { "nome": "Tabaco", "cor": "#6B4830", "tipo": "madeira" },
+    { "nome": "Pau-Ferro", "cor": "#54392B", "tipo": "madeira" },
+    { "nome": "Grafite", "cor": "#3D4144", "tipo": "liso" },
+    { "nome": "Celeste", "cor": "#8DA4B0", "tipo": "liso" },
+    { "nome": "Areia", "cor": "#D5C7AE", "tipo": "liso" },
+    { "nome": "Sálvia", "cor": "#75827A", "tipo": "liso" },
+    { "nome": "Musgo", "cor": "#4E5842", "tipo": "liso" },
+    { "nome": "Freijó", "cor": "#AE8050", "tipo": "madeira" },
+    { "nome": "Bambu", "cor": "#CDB07F", "tipo": "madeira" },
+    { "nome": "Acácia", "cor": "#9C6B42", "tipo": "madeira" },
+    { "nome": "Pedra Bronze", "cor": "#7A6654", "tipo": "pedra" },
+    { "nome": "Nordic", "cor": "#D9CDBA", "tipo": "madeira" },
+    { "nome": "Fendi", "cor": "#B3A697", "tipo": "liso" },
+    { "nome": "Carvalho", "cor": "#B8925F", "tipo": "madeira" },
+    { "nome": "Marfim Friso", "cor": "#E4DAC8", "tipo": "madeira" },
+    { "nome": "Rosé", "cor": "#CFA79B", "tipo": "liso" },
+    { "nome": "Nogueira", "cor": "#6F4A33", "tipo": "madeira" },
+    { "nome": "Ébano", "cor": "#2E2522", "tipo": "madeira" },
+    { "nome": "Beton", "cor": "#8F8D87", "tipo": "pedra" },
+    { "nome": "Chumbo Friso", "cor": "#4B4E51", "tipo": "madeira" }
   ]
 }

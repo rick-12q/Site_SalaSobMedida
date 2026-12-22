@@ -69,7 +69,7 @@
 /* capa */
 .travessia { height: calc(var(--cenas) * 125vh + 100vh); position: relative; background: var(--tinta); }
 .travessia__palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; color: #fff; }
-.travessia__poster, .travessia__tela { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 34% 38%; }
+.travessia__poster, .travessia__tela { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
 .travessia__sombra { position: absolute; inset: 0; background: linear-gradient(to top, rgb(10 14 17 / .9), rgb(10 14 17 / .55) 34%, transparent 62%); opacity: 0; transition: opacity .7s; }
 .travessia__sombra[data-ativa="true"] { opacity: 1; }
 .travessia__titulo { position: absolute; left: var(--lado); right: var(--lado); bottom: clamp(6.5rem, 15vh, 9rem); transform-origin: 50% 0; will-change: transform; display: grid; gap: 1.2rem; }
@@ -107,26 +107,21 @@
 
 /* armário de projetos */
 .armario { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: clamp(17rem, 27vw, 27rem); gap: 10px; padding: 10px; background: var(--coluna); perspective: 1800px; }
-.armario li { grid-column: span 4; position: relative; }
-.armario li:nth-child(1) { grid-column: span 5; }
-.armario li:nth-child(2) { grid-column: span 4; }
-.armario li:nth-child(3) { grid-column: span 3; }
-.armario li:nth-child(4) { grid-column: span 5; }
-.armario li:nth-child(5) { grid-column: span 7; }
+.armario li { grid-column: span var(--colunas, 4); position: relative; }
 .armario button { position: absolute; inset: 0; width: 100%; perspective: 1500px; display: block; }
 .armario__dentro { position: absolute; inset: 0; overflow: hidden; background: #11171b; }
 .armario__dentro::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 26px 34px -14px rgb(0 0 0 / .75), inset 0 0 40px rgb(0 0 0 / .5); background: rgb(12 16 19 / .75); transition: background-color .5s .2s; }
 .armario__dentro .foto { transform: scale(1.14); transition: transform 1.3s var(--sai); }
 .armario li[data-aberta="true"] .foto { transform: scale(1); }
 .armario li[data-aberta="true"] .armario__dentro::after { background-color: transparent; }
-.armario__porta { position: absolute; inset: 0; background-size: cover; transform-origin: 0 50%; transition: transform 1s var(--porta); backface-visibility: visible; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .18), inset -14px 0 24px -14px rgb(0 0 0 / .35); }
+.armario__porta { position: absolute; inset: 0; background-size: cover; background-blend-mode: soft-light; transform-origin: 0 50%; transition: transform 1s var(--porta); backface-visibility: visible; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .18), inset -14px 0 24px -14px rgb(0 0 0 / .35); }
 .armario li:nth-child(3n) .armario__porta { transform-origin: 100% 50%; }
 .armario li[data-aberta="true"] .armario__porta { transform: rotateY(-101deg); }
 .armario li:nth-child(3n)[data-aberta="true"] .armario__porta { transform: rotateY(101deg); }
 .armario__nome { position: absolute; left: 1.4rem; bottom: 1.1rem; right: 2.6rem; font-family: var(--slab); font-size: clamp(1.35rem, 2vw, 1.9rem); font-weight: 520; letter-spacing: -.02em; line-height: 1.1; color: #1c1208; }
 .armario li[data-aberta="true"] .armario__nome { opacity: 0; }
 .armario__nome { transition: opacity .3s .15s; }
-[data-cor="grafite"] .armario__nome, [data-cor="salvia"] .armario__nome { color: #fff; }
+[data-escura="true"] .armario__nome { color: #fff; }
 .armario__porta i { position: absolute; right: 1.1rem; top: 50%; width: 5px; height: 5.2rem; margin-top: -2.6rem; background: #15191c; border-radius: 1px; box-shadow: 3px 5px 7px rgb(0 0 0 / .35); }
 .armario li:nth-child(3n) i { right: auto; left: 1.1rem; }
 .armario__texto { position: absolute; inset: auto 0 0; padding: 4.5rem 1.4rem 1.1rem; color: #fff; background: linear-gradient(transparent, rgb(10 14 17 / .9) 62%); display: grid; gap: .25rem; opacity: 0; transition: opacity .3s; pointer-events: none; }
@@ -229,7 +224,7 @@
 .lista li:nth-child(even) .lista__foto:first-child { aspect-ratio: 1; }
 .lista__foto .foto { transition: transform 1.2s var(--sai); }
 .lista button:hover .foto { transform: scale(1.04); }
-.lista__foto i { position: absolute; inset: 0; background-size: cover; transition: transform 1.25s var(--porta) calc(var(--i) * .14s); }
+.lista__foto i { position: absolute; inset: 0; background-size: cover; background-blend-mode: soft-light; transition: transform 1.25s var(--porta) calc(var(--i) * .14s); }
 .lista li[data-visto="true"] .lista__foto i { transform: translateX(101%); }
 .lista li:nth-child(even)[data-visto="true"] .lista__foto i { transform: translateX(-101%); }
 .lista__texto { display: grid; gap: .3rem; justify-items: start; }

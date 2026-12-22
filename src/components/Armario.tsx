@@ -1,7 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ProjetoItem } from '../types';
-import { arquivo } from '../lib/util';
 import { Foto } from './Foto';
+import { escuro, pintura } from './Movel';
+
+/** Distribui qualquer quantidade de portas em fileiras completas de 12 colunas. */
+const FILEIRAS: Record<number, number[]> = { 1: [12], 2: [5, 7], 3: [5, 4, 3], 4: [7, 5, 5, 7] };
+function larguras(total: number) {
+  const saida: number[] = [];
+  for (let resta = total; resta > 0; ) {
+    const n = resta === 4 ? 4 : resta >= 3 && saida.length % 5 === 0 ? 3 : Math.min(2, resta);
+    saida.push(...FILEIRAS[n]);
+    resta -= n;
+  }
+  return saida;
+}
 
 interface Props { projetos: ProjetoItem[]; onAbrir: (id: string) => void }
 
@@ -38,15 +50,17 @@ export function Armario({ projetos, onAbrir }: Props) {
     return () => obs.disconnect();
   }, [projetos]);
 
+  const colunas = larguras(projetos.length);
+
   return (
     <ul className="armario" ref={raiz}>
-      {projetos.map((p) => (
-        <li key={p.id} data-id={p.id} data-aberta={aberta === p.id} onPointerEnter={(e) => e.pointerType === 'mouse' && setAberta(p.id)}>
+      {projetos.map((p, i) => (
+        <li key={p.id} style={{ '--colunas': colunas[i] } as React.CSSProperties} data-id={p.id} data-aberta={aberta === p.id} onPointerEnter={(e) => e.pointerType === 'mouse' && setAberta(p.id)}>
           <button type="button" onClick={() => onAbrir(p.id)} onFocus={() => setAberta(p.id)}>
             <span className="armario__dentro">
-              <Foto src={p.galeria[0].src} alt="" />
+              <Foto src={p.fotos[0].arquivo} alt="" />
             </span>
-            <span className="armario__porta" style={{ backgroundImage: `url(${arquivo(`/texturas/${p.porta}.webp`)})` }} data-cor={p.porta}>
+            <span className="armario__porta" style={pintura(p.porta)} data-escura={escuro(p.porta)}>
               <span className="armario__nome">{p.titulo}</span>
               <i aria-hidden="true" />
             </span>

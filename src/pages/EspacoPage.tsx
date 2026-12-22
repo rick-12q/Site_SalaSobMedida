@@ -1,9 +1,10 @@
-import type { EspacoData, PageId } from '../types';
+import type { PageId } from '../types';
+import { espaco as dados } from '../lib/conteudo';
 import { Foto } from '../components/Foto';
 
-interface Props { dados: EspacoData; onNavegar: (p: PageId) => void }
+interface Props { onNavegar: (p: PageId) => void }
 
-export function EspacoPage({ dados, onNavegar }: Props) {
+export function EspacoPage({ onNavegar }: Props) {
   return (
     <>
       <section className="espaco-capa">

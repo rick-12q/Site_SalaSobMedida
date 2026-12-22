@@ -135,10 +135,18 @@ export function Travessia({ dados, onProjeto }: Props) {
       ref={secao}
       className={`travessia${parada ? ' travessia--parada' : ''}`}
       style={{ '--cenas': cenas.length } as React.CSSProperties}
-      aria-label="Visita à loja e a dois projetos"
+      aria-label="Visita à loja"
     >
       <div className="travessia__palco">
-        <img className="travessia__poster" src={arquivo(cenas[0].imagem)} alt={cenas[0].alt} fetchPriority="high" />
+        <picture>
+          {cenas[0].video && <source media="(min-aspect-ratio: 11/10)" srcSet={arquivo(`/videos/${cenas[0].video}-largo.webp`)} />}
+          <img
+            className="travessia__poster"
+            src={arquivo(cenas[0].video ? `/videos/${cenas[0].video}-alto.webp` : cenas[0].imagem!)}
+            alt={cenas[0].alt}
+            fetchPriority="high"
+          />
+        </picture>
         {!parada && <canvas ref={canvas} className="travessia__tela" aria-hidden="true" />}
         <div className="travessia__sombra" data-ativa={saindo} aria-hidden="true" />
 
@@ -159,7 +167,7 @@ export function Travessia({ dados, onProjeto }: Props) {
               ) : atual.projeto ? (
                 <button type="button" onClick={() => onProjeto(atual.projeto!)}>
                   {atual.legenda}
-                  <small>Ver o projeto</small>
+                  <small>{dados.verProjeto}</small>
                 </button>
               ) : (
                 <span>{atual.legenda}</span>
@@ -169,7 +177,7 @@ export function Travessia({ dados, onProjeto }: Props) {
               <div ref={fita} />
             </div>
             <button type="button" className="travessia__pular" onClick={() => irPara(cenas.length + 0.2)}>
-              Pular a visita
+              {dados.pular}
             </button>
           </div>
         )}

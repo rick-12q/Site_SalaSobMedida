@@ -1,0 +1,18 @@
+{
+  "titulo": "Nome do projeto",
+  "ambiente": "Cozinhas",
+  "resumo": "Uma frase que aparece na lista e atrás da porta.",
+  "texto": [
+    "Primeiro parágrafo.",
+    "Segundo parágrafo, se precisar."
+  ],
+  "acabamentoDaPorta": "Noce",
+  "fotos": [
+    {
+      "arquivo": "/fotos/nome-da-foto.webp",
+      "descricao": "O que aparece na foto"
+    }
+  ],
+  "mostrarNaHome": true,
+  "rascunho": false
+}

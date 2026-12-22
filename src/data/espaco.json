@@ -1,42 +1,42 @@
 {
   "titulo": "Medidas reais, para casas reais.",
   "descricao": "O showroom foi planejado no tamanho de uma casa de verdade, para você se sentir na sua.",
-  "imagem": "/fotos/loja-estante.webp",
-  "imagemAlt": "Estante divisória do showroom com nichos de madeira, colunas azul-acinzentadas e plantas",
+  "imagem": "/fotos/loja-jantar.webp",
+  "imagemAlt": "Sala de jantar da loja, com mesa azul, treliça na parede e cozinha ao fundo",
   "historia": [
     "A Sala Sob Medida nasceu de dois arquitetos com áreas de atuação diferentes e mais de dez anos de arquitetura e interiores na equipe.",
     "O desejo sempre foi criar ambientes de troca e de convívio, no nosso escritório e na casa de quem nos procura."
   ],
   "estante": [
     {
+      "imagem": "/fotos/loja-sala.webp",
+      "alt": "Estante de nichos claros e avermelhados com banco de canto",
+      "texto": "Estante e banco de canto da sala"
+    },
+    {
+      "imagem": "/fotos/loja-pia.webp",
+      "alt": "Cuba esculpida com torneira dourada",
+      "texto": "A cuba do lavabo"
+    },
+    {
+      "imagem": "/fotos/loja-painel.webp",
+      "alt": "Parede amarela com painéis e um quadro iluminado",
+      "texto": "O painel amarelo esconde a porta do lavabo"
+    },
+    {
+      "imagem": "/fotos/loja-lavabo.webp",
+      "alt": "Forro de madeira treliçada com luz por trás",
+      "texto": "Forro de treliça com luz"
+    },
+    {
       "imagem": "/fotos/loja-cozinha.webp",
-      "alt": "Cozinha compacta com frentes sálvia",
-      "texto": "Cozinha em sálvia, com LED sob o armário"
+      "alt": "Armário com porta de vidro ao lado da treliça azul",
+      "texto": "Armário com vidro e LED na cozinha"
     },
     {
-      "imagem": "/fotos/loja-armario.webp",
-      "alt": "Armário aéreo de madeira com nichos abertos",
-      "texto": "Nicho aberto e porta no mesmo veio"
-    },
-    {
-      "imagem": "/fotos/loja-mesa.webp",
-      "alt": "Mesa posta com tampo que imita mármore",
-      "texto": "Mesa com tampo marmorizado"
-    },
-    {
-      "imagem": "/fotos/loja-nichos.webp",
-      "alt": "Nichos iluminados com vasos e livros",
-      "texto": "Nichos com luz embutida"
-    },
-    {
-      "imagem": "/fotos/loja-divisoria.webp",
-      "alt": "Divisória com caixas de madeira perfuradas",
-      "texto": "Divisória que deixa a luz passar"
-    },
-    {
-      "imagem": "/fotos/loja-espelho.webp",
-      "alt": "Coluna da divisória diante de um espelho orgânico",
-      "texto": "Do outro lado, a sala de atendimento"
+      "imagem": "/fotos/loja-amostras.webp",
+      "alt": "Amostras de MDF enfileiradas",
+      "texto": "As amostras, para levar à luz"
     }
   ],
   "processo": {

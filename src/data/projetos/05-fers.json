@@ -1,0 +1,26 @@
+{
+  "titulo": "Fers",
+  "ambiente": "Dormitórios",
+  "resumo": "Cada centímetro em volta da cama virou lugar para guardar.",
+  "texto": [
+    "Marcenaria sob medida para aproveitar o espaço sem pesar, com soluções que acolhem e organizam o dia.",
+    "O resultado é prático e tem a cara de quem mora ali."
+  ],
+  "acabamentoDaPorta": "Freijó",
+  "fotos": [
+    {
+      "arquivo": "/fotos/fers-1.webp",
+      "descricao": "Cabeceira com armários aéreos e nicho sobre a cama"
+    },
+    {
+      "arquivo": "/fotos/fers-2.webp",
+      "descricao": "Criado-mudo suspenso junto ao painel amadeirado"
+    },
+    {
+      "arquivo": "/fotos/fers-3.webp",
+      "descricao": "Banheiro com espelho iluminado e prateleira"
+    }
+  ],
+  "mostrarNaHome": true,
+  "rascunho": false
+}

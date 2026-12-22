@@ -1,12 +1,10 @@
 import { useState, type FormEvent } from 'react';
-import type { SiteData } from '../types';
+import { contato as textos, site } from '../lib/conteudo';
 import { linkWhatsapp } from '../lib/util';
 
-interface Props { site: SiteData; assunto: string }
+interface Props { assunto: string }
 
-const AMBIENTES = ['Sala', 'Cozinha', 'Dormitório', 'Escritório', 'Banheiro', 'Área gourmet', 'Casa completa'];
-
-export function ContatoPage({ site, assunto }: Props) {
+export function ContatoPage({ assunto }: Props) {
   const [nome, setNome] = useState('');
   const [ambientes, setAmbientes] = useState<string[]>([]);
   const [mensagem, setMensagem] = useState(assunto);
@@ -15,7 +13,7 @@ export function ContatoPage({ site, assunto }: Props) {
   const enviar = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!nome.trim()) {
-      setErro('Escreva seu nome para a gente saber com quem está falando.');
+      setErro(textos.erroNome);
       e.currentTarget.querySelector<HTMLInputElement>('#nome')?.focus();
       return;
     }
@@ -31,12 +29,12 @@ export function ContatoPage({ site, assunto }: Props) {
   return (
     <div className="pagina contato">
       <header className="pagina__topo">
-        <h1>Conte o que falta na sua casa.</h1>
+        <h1>{textos.titulo}</h1>
       </header>
 
       <form onSubmit={enviar} noValidate>
         <div className="campo">
-          <label htmlFor="nome">Seu nome</label>
+          <label htmlFor="nome">{textos.nome}</label>
           <input
             id="nome"
             name="name"
@@ -49,8 +47,8 @@ export function ContatoPage({ site, assunto }: Props) {
           {erro && <p id="erro-nome" className="campo__erro" role="alert">{erro}</p>}
         </div>
         <fieldset>
-          <legend>Para qual ambiente?</legend>
-          {AMBIENTES.map((a) => (
+          <legend>{textos.pergunta}</legend>
+          {textos.ambientes.map((a) => (
             <label key={a}>
               <input
                 type="checkbox"
@@ -62,21 +60,21 @@ export function ContatoPage({ site, assunto }: Props) {
           ))}
         </fieldset>
         <div className="campo">
-          <label htmlFor="mensagem">Conte um pouco mais, se quiser</label>
+          <label htmlFor="mensagem">{textos.mensagem}</label>
           <textarea id="mensagem" rows={4} value={mensagem} onChange={(ev) => setMensagem(ev.target.value)} />
         </div>
-        <button type="submit" className="botao">Continuar no WhatsApp</button>
-        <p className="contato__nota">Abre uma conversa com a mensagem pronta. Você revisa antes de enviar.</p>
+        <button type="submit" className="botao">{textos.botao}</button>
+        <p className="contato__nota">{textos.nota}</p>
       </form>
 
       <aside>
-        <h2>Loja</h2>
+        <h2>{textos.tituloLoja}</h2>
         <p>{e.rua}<br />{e.bairro}<br />{e.cidade}</p>
-        <a className="ligacao" href={e.mapsUrl} target="_blank" rel="noopener noreferrer">Abrir no mapa</a>
+        <a className="ligacao" href={e.mapsUrl} target="_blank" rel="noopener noreferrer">{textos.mapa}</a>
         {site.horarios.length > 0 && (
           <dl>{site.horarios.map((h) => <div key={h.dias}><dt>{h.dias}</dt><dd>{h.horario}</dd></div>)}</dl>
         )}
-        <h2>Direto</h2>
+        <h2>{textos.tituloDireto}</h2>
         <p>
           <a href={linkWhatsapp(site.whatsappNumero, site.redesSociais.whatsappMensagem)} target="_blank" rel="noopener noreferrer">{site.telefoneExibicao}</a>
           <br />
