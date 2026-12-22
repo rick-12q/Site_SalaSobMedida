@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-canvas: #f6f6f4;
+  --color-canvas-alt: #efeee9;
+  --color-surface: #ffffff;
+  --color-ink: #16181a;
+  --color-ink-soft: #3c4045;
+  --color-muted: #656a70;
+  --color-line: rgba(22, 24, 26, 0.09);
+  --color-line-strong: rgba(22, 24, 26, 0.16);
+  --color-accent: #8f744c;
+  --color-accent-hover: #765f3d;
+  --color-obsidian: #121416;
+  --color-obsidian-soft: #1b1e21;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display-serif {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: rgba(143, 116, 76, 0.18);
+    color: #16181a;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* =========================================================
+   Superfícies de Glassmorphism (Refinamento Arquitetônico)
+   ========================================================= */
+.glass-nav {
+  background: rgba(246, 246, 244, 0.72);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border-bottom: 1px solid rgba(22, 24, 26, 0.08);
+}
+
+.glass-nav-scrolled {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-bottom: 1px solid rgba(22, 24, 26, 0.1);
+  box-shadow: 0 10px 30px -18px rgba(22, 24, 26, 0.16);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.64);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 18px 40px -24px rgba(22, 24, 26, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.glass-panel-hero {
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 24px 60px -28px rgba(18, 20, 22, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.glass-panel-dark {
+  background: rgba(26, 29, 33, 0.56);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 20px 50px -24px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.glass-pill-bar {
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid rgba(22, 24, 26, 0.08);
+}
+
+/* =========================================================
+   Animações Sutis & Transições (Compositor-Only)
+   ========================================================= */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes heroSlowZoom {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes marqueeSlide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-in {
+  animation: modalScaleIn 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-backdrop-fade {
+  animation: backdropFade 240ms ease-out both;
+}
+
+.animate-hero-zoom {
+  animation: heroSlowZoom 24s ease-in-out infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeSlide 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.reveal-base {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hover underline elegante para links de navegação */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Textura sutil para amostras de MDF / Moodboards */
+.swatch-grain {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.12) 100%);
+}
+
+.swatch-stone {
+  background-image:
+    radial-gradient(circle at 20% 28%, rgba(255, 255, 255, 0.25) 0%, transparent 45%),
+    radial-gradient(circle at 78% 72%, rgba(0, 0, 0, 0.14) 0%, transparent 50%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, rgba(0, 0, 0, 0.06) 45%, rgba(255, 255, 255, 0.08) 100%);
+}
+
+.swatch-matte {
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, transparent 55%, rgba(0, 0, 0, 0.1) 100%);
+}
+
+.swatch-fabric {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.04) 0px,
+      rgba(0, 0, 0, 0.04) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* Textura sutil de fundo para seções claras/escuras com glassmorphism */
+.ambient-grid-light {
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(143, 116, 76, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 86% 78%, rgba(44, 58, 53, 0.08) 0%, transparent 40%);
+}
+
+.ambient-grid-dark {
+  background-image:
+    radial-gradient(circle at 15% 18%, rgba(143, 116, 76, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 82% 85%, rgba(120, 134, 148, 0.12) 0%, transparent 45%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-page-enter,
+  .animate-modal-in,
+  .animate-backdrop-fade,
+  .animate-hero-zoom,
+  .animate-marquee {
+    animation: none !important;
+  }
+
+  .reveal-base {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

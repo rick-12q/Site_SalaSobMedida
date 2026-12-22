@@ -1,0 +1,6 @@
+Coloque aqui as novas fotos dos projetos, showroom e coleções (.jpg, .webp ou .png).
+
+Depois de salvar a foto nesta pasta (ex: minha-sala.jpg), basta referenciá-la
+nos arquivos JSON dentro de src/data/ usando:
+
+"/fotos/minha-sala.jpg"

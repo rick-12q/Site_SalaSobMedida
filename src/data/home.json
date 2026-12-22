@@ -1,0 +1,74 @@
+{
+  "hero": {
+    "etiqueta": "Sorocaba · Arquitetura de Interiores & Planejados",
+    "titulo": "Ambientes pensados no ritmo exato de quem habita",
+    "descricao": "Desenvolvemos salas, cozinhas, dormitórios, escritórios e áreas gourmet sob medida, unindo precisão construtiva, iluminação integrada e curadoria refinada de materiais.",
+    "imagemFundo": "/src/assets/images/hero_sala_planejada_1797950598343.jpg",
+    "imagemAlt": "Sala de estar planejada com painel ripado em madeira freijó, iluminação LED embutida e aparador minimalista",
+    "ctaPrimario": "Explorar Projetos",
+    "ctaSecundario": "Conhecer O Espaço",
+    "notaRodape": "Entrega em 30 dias corridos após aprovação executiva"
+  },
+  "indicadores": [
+    {
+      "valor": "30 dias",
+      "rotulo": "Entrega Expressa",
+      "detalhe": "Prazo corrido após aprovação do projeto executivo"
+    },
+    {
+      "valor": "5 anos",
+      "rotulo": "Garantia em MDF",
+      "detalhe": "Cobertura estrutural para todos os módulos fabricados"
+    },
+    {
+      "valor": "90 dias",
+      "rotulo": "Garantia em Ferragens",
+      "detalhe": "Com suporte técnico presencial para ajustes"
+    },
+    {
+      "valor": "18+",
+      "rotulo": "Padrões em Curadoria",
+      "detalhe": "Madeiras, pedras, foscos e tecidos combináveis"
+    }
+  ],
+  "manifesto": {
+    "etiqueta": "Nossa Filosofia",
+    "titulo": "O luxo silencioso mora no encaixe preciso e no material verdadeiro",
+    "paragrafos": [
+      "Na Sala Sob Medida, cada projeto nasce de uma escuta atenta antes do primeiro traço. Observamos como a luz entra pela manhã, como os encontros acontecem ao redor da ilha e qual textura traz serenidade ao fim do dia.",
+      "Combinamos o rigor técnico da engenharia de mobiliário com a sensibilidade estética de um estúdio de interiores. Cada setor — projeto, fabricação, montagem e pós-venda — acompanha a obra com transparência e cuidado contínuo."
+    ],
+    "cta": "Visitar nosso showroom"
+  },
+  "marquise": [
+    "Salas de Estar",
+    "Cozinhas Planejadas",
+    "Dormitórios & Suítes",
+    "Escritórios Executivos",
+    "Áreas Gourmet",
+    "Banheiros Sob Medida"
+  ],
+  "pilares": [
+    {
+      "numero": "01.",
+      "titulo": "Projeto Autoral & Técnico",
+      "descricao": "Desenhos executivos detalhados com furação, pontos elétricos, iluminação linear e ergonomia validados antes da produção."
+    },
+    {
+      "numero": "02.",
+      "titulo": "Curadoria de Acabamentos",
+      "descricao": "Moodboards sensoriais combinando MDF em padrões amadeirados, laqueados foscos, mármores e perfis metálicos delicados."
+    },
+    {
+      "numero": "03.",
+      "titulo": "Execução Supervisionada",
+      "descricao": "Montagem limpa e cronograma acompanhado diretamente por responsáveis de setor até a conferência final no ambiente."
+    }
+  ],
+  "ctaFinal": {
+    "etiqueta": "Atendimento Personalizado",
+    "titulo": "Vamos desenhar o seu próximo ambiente juntos?",
+    "descricao": "Agende uma visita ao nosso showroom no Centro de Sorocaba para sentir texturas, avaliar moodboards ao vivo e iniciar seu projeto sob medida.",
+    "botao": "Agendar Conversa"
+  }
+}

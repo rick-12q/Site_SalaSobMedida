@@ -1,0 +1,66 @@
+[
+  {
+    "id": "essencia-organica",
+    "nome": "Essência Orgânica",
+    "linha": "Moodboard 01",
+    "sensacao": "Calma luminosa & toque natural",
+    "descricao": "Uma composição acolhedora que une o calor do Freijó e da Amêndola à suavidade mineral do Linho e do Nude fosco. Ideal para salas de estar integradas e suítes serenas.",
+    "imagemReferencia": "/src/assets/images/projeto_dormitorio_suite_1797950599649.jpg",
+    "ambientesIndicados": ["Salas", "Dormitórios", "Closets"],
+    "acabamentos": [
+      { "nome": "Freijó", "codigo": "SSM-MD-01", "hex": "#A97D52", "textura": "madeira", "aplicacao": "Painéis ripados e nichos" },
+      { "nome": "Amêndola", "codigo": "SSM-MD-02", "hex": "#C8A782", "textura": "madeira", "aplicacao": "Frentes superiores" },
+      { "nome": "Linho", "codigo": "SSM-TC-03", "hex": "#D8CEBE", "textura": "tecido", "aplicacao": "Portas de armário" },
+      { "nome": "Nude", "codigo": "SSM-FS-04", "hex": "#CEC1B4", "textura": "fosco", "aplicacao": "Aparadores e gaveteiros" },
+      { "nome": "Marfim Friso", "codigo": "SSM-MD-05", "hex": "#E7DFD2", "textura": "madeira", "aplicacao": "Revestimentos delicados" }
+    ]
+  },
+  {
+    "id": "contraste-urbano",
+    "nome": "Contraste Urbano",
+    "linha": "Moodboard 02",
+    "sensacao": "Precisão arquitetônica & sofisticação",
+    "descricao": "Linhas firmes que equilibram a profundidade do Grafite e do Concreto com a luminosidade do Mármore Carrara e a força escultural do Pau-Ferro.",
+    "imagemReferencia": "/src/assets/images/projeto_cozinha_sonhos_1797950598308.jpg",
+    "ambientesIndicados": ["Cozinhas", "Escritórios", "Lavabos"],
+    "acabamentos": [
+      { "nome": "Grafite", "codigo": "SSM-FS-06", "hex": "#35393D", "textura": "fosco", "aplicacao": "Módulos inferiores e torres" },
+      { "nome": "Pau-Ferro", "codigo": "SSM-MD-07", "hex": "#543B2D", "textura": "madeira", "aplicacao": "Bancadas e estantes" },
+      { "nome": "Cinza Médio", "codigo": "SSM-FS-08", "hex": "#8B8E90", "textura": "fosco", "aplicacao": "Caixas internas e nichos" },
+      { "nome": "Concreto", "codigo": "SSM-PD-09", "hex": "#A6A5A0", "textura": "pedra", "aplicacao": "Painéis e frentes lisas" },
+      { "nome": "Mármore Carrara", "codigo": "SSM-PD-10", "hex": "#E6E4DF", "textura": "pedra", "aplicacao": "Ilhas e tampos" }
+    ]
+  },
+  {
+    "id": "refugio-botanico",
+    "nome": "Refúgio Botânico",
+    "linha": "Moodboard 03",
+    "sensacao": "Frescor mineral & convivência",
+    "descricao": "Inspirada em espaços gourmet abertos ao jardim, combina o verde acinzentado Sálvia ao Beton e às nuances naturais do Bambu e do Noce.",
+    "imagemReferencia": "/src/assets/images/projeto_area_gourmet_1797950599692.jpg",
+    "ambientesIndicados": ["Áreas Gourmet", "Cozinhas", "Varandas"],
+    "acabamentos": [
+      { "nome": "Sálvia", "codigo": "SSM-FS-11", "hex": "#596861", "textura": "fosco", "aplicacao": "Armários principais" },
+      { "nome": "Noce", "codigo": "SSM-MD-12", "hex": "#7D5D42", "textura": "madeira", "aplicacao": "Adegas e prateleiras" },
+      { "nome": "Beton", "codigo": "SSM-PD-13", "hex": "#92908A", "textura": "pedra", "aplicacao": "Bancadas e tampos" },
+      { "nome": "Bambu", "codigo": "SSM-MD-14", "hex": "#CBB692", "textura": "madeira", "aplicacao": "Detalhes e gavetas" },
+      { "nome": "Vero", "codigo": "SSM-FS-15", "hex": "#B7B1A6", "textura": "fosco", "aplicacao": "Portas de transição" }
+    ]
+  },
+  {
+    "id": "galeria-cromatica",
+    "nome": "Galeria Cromática",
+    "linha": "Moodboard 04",
+    "sensacao": "Personalidade sutil & expressão autoral",
+    "descricao": "Acentos contidos de Azul, Celeste e Tijolo pensados para projetos com assinatura própria — perfeitos para escritórios criativos, dormitórios jovens e lavabos de impacto.",
+    "imagemReferencia": "/src/assets/images/projeto_escritorio_executivo_1797950599470.jpg",
+    "ambientesIndicados": ["Escritórios", "Dormitórios", "Banheiros"],
+    "acabamentos": [
+      { "nome": "Azul", "codigo": "SSM-FS-16", "hex": "#2F4558", "textura": "fosco", "aplicacao": "Módulos de destaque" },
+      { "nome": "Celeste", "codigo": "SSM-FS-17", "hex": "#8DA4B0", "textura": "fosco", "aplicacao": "Nichos e portas leves" },
+      { "nome": "Tijolo", "codigo": "SSM-FS-18", "hex": "#965A45", "textura": "fosco", "aplicacao": "Detalhes pontuais" },
+      { "nome": "Freijó", "codigo": "SSM-MD-01", "hex": "#A97D52", "textura": "madeira", "aplicacao": "Equilíbrio amadeirado" },
+      { "nome": "Mármore Carrara", "codigo": "SSM-PD-10", "hex": "#E6E4DF", "textura": "pedra", "aplicacao": "Tampos e fundos" }
+    ]
+  }
+]

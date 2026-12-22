@@ -1,0 +1,73 @@
+{
+  "hero": {
+    "etiqueta": "Showroom · Centro de Sorocaba",
+    "titulo": "Um espaço projetado para experimentar materiais, luz e proporção",
+    "descricao": "Na Rua Capitão José Dias, 280, nosso showroom funciona como uma galeria de arquitetura mobiliária. Aqui você caminha por ambientes reais, compara lâminas sob luz natural e constrói o moodboard ideal ao lado dos nossos projetistas.",
+    "imagem": "/src/assets/images/espaco_showroom_loja_1797950600636.jpg",
+    "imagemAlt": "Interior do showroom Sala Sob Medida com biblioteca de amostras de madeira e pedra, mesa de carvalho e divisórias em vidro fosco"
+  },
+  "historia": {
+    "titulo": "Mais do que uma loja de móveis, um ateliê de convivência e precisão",
+    "paragrafos": [
+      "Projetamos cada metro quadrado do nosso espaço para eliminar a pressa e a dúvida na hora de escolher o mobiliário da casa. Divisórias em vidro jateado garantem privacidade às reuniões sem perder a suavidade da iluminação natural.",
+      "Na parede de curadoria, amostras de Freijó, Pau-Ferro, Linho, Beton, Sálvia e Mármore Carrara ficam dispostas em escala generosa, permitindo testar combinações táteis e cromáticas exatamente como vão se comportar na sua residência."
+    ]
+  },
+  "ambientesShowroom": [
+    {
+      "numero": "01.",
+      "titulo": "Biblioteca de Materiais & Moodboards",
+      "descricao": "Mais de dezoito padrões principais de MDF, lâminas naturais, vidros canelados e perfis em alumínio bronze para composições exclusivas.",
+      "imagem": "/src/assets/images/espaco_showroom_loja_1797950600636.jpg",
+      "imagemAlt": "Parede iluminada com amostras táteis de madeiras, pedras e lacas foscas",
+      "detalhes": ["Amostras em grande formato", "Iluminação neutra 3000K e 4000K", "Combinação guiada"]
+    },
+    {
+      "numero": "02.",
+      "titulo": "Living Conceito",
+      "descricao": "Painel ripado piso-teto com fita LED oculta e aparador flutuante que demonstram o nivelamento invisível e o cuidado com passagens de fiação.",
+      "imagem": "/src/assets/images/hero_sala_planejada_1797950598343.jpg",
+      "imagemAlt": "Living conceito do showroom em madeira freijó e tons neutros",
+      "detalhes": ["Ripamento sob medida", "Iluminação indireta embutida", "Furação oculta"]
+    },
+    {
+      "numero": "03.",
+      "titulo": "Cozinha Funcional em Escala Real",
+      "descricao": "Teste na prática o amortecimento das gavetas, o alinhamento das frentes em grafite fosco e a ergonomia da ilha em pedra natural.",
+      "imagem": "/src/assets/images/projeto_cozinha_sonhos_1797950598308.jpg",
+      "imagemAlt": "Cozinha planejada funcional com ilha de mármore e módulos grafite",
+      "detalhes": ["Ferragens com amortecimento", "Módulos sem puxador aparente", "Integração de eletros"]
+    }
+  ],
+  "processo": [
+    {
+      "numero": "01.",
+      "etapa": "Briefing & Escuta",
+      "descricao": "Reunião no showroom ou online para compreender rotina, preferências estéticas, necessidades de armazenamento e investimento estimado.",
+      "duracao": "1º encontro"
+    },
+    {
+      "numero": "02.",
+      "etapa": "Estudo & Moodboard",
+      "descricao": "Apresentação da concepção espacial em 3D acompanhada da paleta física de acabamentos, madeiras, pedras e ferragens.",
+      "duracao": "5 a 7 dias úteis"
+    },
+    {
+      "numero": "03.",
+      "etapa": "Projeto Executivo",
+      "descricao": "Medição fina no local, validação de pontos hidráulicos e elétricos, revisão milimétrica e assinatura do termo de produção.",
+      "duracao": "3 a 5 dias úteis"
+    },
+    {
+      "numero": "04.",
+      "etapa": "Fabricação & Montagem",
+      "descricao": "Produção supervisionada com entrega em 30 dias corridos após aprovação executiva e montagem feita por equipe própria.",
+      "duracao": "30 dias corridos"
+    }
+  ],
+  "cta": {
+    "titulo": "Agende um café em nosso espaço",
+    "descricao": "Recebemos você com horário reservado para apresentar materiais, revisar plantas e desenhar sua proposta sem compromisso.",
+    "botao": "Marcar Visita"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "marca": "Sala Sob Medida",
+  "subtitulo": "Móveis Planejados & Interiores",
+  "slogan": "Arquitetura mobiliária desenhada milímetro a milímetro para a sua rotina.",
+  "telefoneExibicao": "(15) 98833-0769",
+  "whatsappNumero": "5515988330769",
+  "email": "contato@salasobmedida.com.br",
+  "endereco": {
+    "rua": "Rua Capitão José Dias, 280",
+    "bairro": "Centro",
+    "cidade": "Sorocaba — SP",
+    "cep": "18035-260",
+    "mapsUrl": "https://maps.google.com/?q=Rua+Capitao+Jose+Dias+280+Centro+Sorocaba+SP"
+  },
+  "horarios": [
+    {
+      "dias": "Segunda a Sexta",
+      "horario": "09:00 às 18:30"
+    },
+    {
+      "dias": "Sábado",
+      "horario": "09:00 às 13:00"
+    },
+    {
+      "dias": "Domingo",
+      "horario": "Fechado (atendimento sob agendamento)"
+    }
+  ],
+  "redesSociais": {
+    "instagram": "https://www.instagram.com/salasobmedida/",
+    "facebook": "https://www.facebook.com/salasobmedida/",
+    "whatsappMensagem": "Olá! Gostaria de conversar sobre um projeto de móveis planejados na Sala Sob Medida."
+  },
+  "navegacao": [
+    { "id": "home", "label": "Home" },
+    { "id": "espaco", "label": "O Espaço" },
+    { "id": "projetos", "label": "Projetos" },
+    { "id": "colecoes", "label": "Coleções" },
+    { "id": "politica", "label": "Política" }
+  ],
+  "ctaCabecalho": {
+    "label": "Contato",
+    "destino": "contato"
+  },
+  "rodape": {
+    "resumo": "Projetos residenciais e corporativos sob medida em Sorocaba. Curadoria de acabamentos, entrega em 30 dias corridos e 5 anos de garantia em MDF.",
+    "direitos": "Sala Sob Medida. Todos os direitos reservados."
+  }
+}

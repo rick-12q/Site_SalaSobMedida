@@ -1,0 +1,122 @@
+[
+  {
+    "id": "sala-de-revista",
+    "slug": "sala-de-revista",
+    "titulo": "Sala de Revista",
+    "categoria": "Salas",
+    "ano": "2026",
+    "local": "Campolim, Sorocaba",
+    "area": "48 m²",
+    "destaque": true,
+    "imagemCapa": "/src/assets/images/hero_sala_planejada_1797950598343.jpg",
+    "galeria": [
+      "/src/assets/images/hero_sala_planejada_1797950598343.jpg",
+      "/src/assets/images/espaco_showroom_loja_1797950600636.jpg"
+    ],
+    "resumo": "Painel ripado piso-teto em Freijó com iluminação linear quente e aparador flutuante em laca neutra.",
+    "descricaoCompleta": "Um living projetado para ampliar a luz natural e valorizar a arquitetura em concreto aparente. O painel ripado contínuo esconde portas técnicas e toda a infraestrutura de automação e áudio, enquanto o aparador suspenso em tom Nude fosco traz leveza e respiro visual junto ao sofá modular.",
+    "materiais": ["Freijó Natural", "Laca Nude Fosca", "Travertino", "LED 2700K Embutido"],
+    "prazoExecucao": "30 dias corridos",
+    "clienteTipo": "Residencial"
+  },
+  {
+    "id": "cozinha-dos-sonhos",
+    "slug": "cozinha-dos-sonhos",
+    "titulo": "Cozinha dos Sonhos",
+    "categoria": "Cozinhas",
+    "ano": "2026",
+    "local": "Jardim Santa Rosália, Sorocaba",
+    "area": "26 m²",
+    "destaque": true,
+    "imagemCapa": "/src/assets/images/projeto_cozinha_sonhos_1797950598308.jpg",
+    "galeria": [
+      "/src/assets/images/projeto_cozinha_sonhos_1797950598308.jpg",
+      "/src/assets/images/projeto_area_gourmet_1797950599692.jpg"
+    ],
+    "resumo": "Equilíbrio entre módulos inferiores em Grafite fosco, nichos em Freijó iluminados e ilha em Mármore Carrara.",
+    "descricaoCompleta": "Criada para quem gosta de cozinhar recebendo amigos. A marcenaria sem puxadores aparentes valoriza os planos contínuos em MDF Grafite, aquecidos pelo volume superior amadeirado com prateleiras retroiluminadas e torre de eletrodomésticos perfeitamente embutida.",
+    "materiais": ["Grafite Fosco", "Freijó", "Mármore Carrara", "Ferragens Soft-Close"],
+    "prazoExecucao": "30 dias corridos",
+    "clienteTipo": "Residencial"
+  },
+  {
+    "id": "projeto-gf",
+    "slug": "projeto-gf",
+    "titulo": "Projeto G&F",
+    "categoria": "Dormitórios",
+    "ano": "2025",
+    "local": "Condomínio Ibiti, Sorocaba",
+    "area": "32 m²",
+    "destaque": true,
+    "imagemCapa": "/src/assets/images/projeto_dormitorio_suite_1797950599649.jpg",
+    "galeria": [
+      "/src/assets/images/projeto_dormitorio_suite_1797950599649.jpg",
+      "/src/assets/images/espaco_showroom_loja_1797950600636.jpg"
+    ],
+    "resumo": "Suíte serena com armários piso-teto revestidos em Linho, perfis em bronze e cabeceira em Noce iluminada.",
+    "descricaoCompleta": "Pensada como um refúgio silencioso de descanso. Os armários de grandes dimensões trazem acabamento têxtil Linho emoldurado por perfis finos de alumínio escovado, criando leveza mesmo com alto volume de armazenamento. A cabeceira baixa em Noce recebe iluminação indireta dimmerizável.",
+    "materiais": ["Linho", "Noce", "Alumínio Bronze", "LED Quente Indireto"],
+    "prazoExecucao": "30 dias corridos",
+    "clienteTipo": "Residencial"
+  },
+  {
+    "id": "projeto-br",
+    "slug": "projeto-br",
+    "titulo": "Projeto B&R",
+    "categoria": "Escritórios",
+    "ano": "2025",
+    "local": "Alto da Boa Vista, Sorocaba",
+    "area": "19 m²",
+    "destaque": true,
+    "imagemCapa": "/src/assets/images/projeto_escritorio_executivo_1797950599470.jpg",
+    "galeria": [
+      "/src/assets/images/projeto_escritorio_executivo_1797950599470.jpg",
+      "/src/assets/images/hero_sala_planejada_1797950598343.jpg"
+    ],
+    "resumo": "Escritório executivo em Pau-Ferro com bancada em balanço, estante retroiluminada e cristaleiras fumê.",
+    "descricaoCompleta": "Um home office que une concentração e elegância atemporal. A bancada em balanço junto à janela maximiza a vista para o jardim e esconde réguas de energia embutidas. Ao fundo, a estante combina nichos abertos com iluminação linear e portas vitrine em vidro fumê.",
+    "materiais": ["Pau-Ferro", "Grafite", "Vidro Fumê", "Perfil Champagne"],
+    "prazoExecucao": "30 dias corridos",
+    "clienteTipo": "Corporativo / Residencial"
+  },
+  {
+    "id": "projeto-fers",
+    "slug": "projeto-fers",
+    "titulo": "Projeto Fers",
+    "categoria": "Áreas Gourmet",
+    "ano": "2026",
+    "local": "Fazenda Imperial, Sorocaba",
+    "area": "54 m²",
+    "destaque": true,
+    "imagemCapa": "/src/assets/images/projeto_area_gourmet_1797950599692.jpg",
+    "galeria": [
+      "/src/assets/images/projeto_area_gourmet_1797950599692.jpg",
+      "/src/assets/images/projeto_cozinha_sonhos_1797950598308.jpg"
+    ],
+    "resumo": "Área gourmet integrada com adega iluminada, ilha em Beton e marcenaria combinando Sálvia e madeira clara.",
+    "descricaoCompleta": "Desenvolvida para celebrar encontros de fim de semana com fluidez entre o interior e o jardim. A paleta combina MDF Sálvia profundo, lâmina natural de Amêndola e bancada monolítica em acabamento Beton, arrematados por adega climatizada com fechamento em vidro e LED quente.",
+    "materiais": ["Sálvia", "Amêndola", "Beton", "Vidro Temperado"],
+    "prazoExecucao": "30 dias corridos",
+    "clienteTipo": "Residencial"
+  },
+  {
+    "id": "showroom-sorocaba",
+    "slug": "showroom-sorocaba",
+    "titulo": "Showroom Sala Sob Medida",
+    "categoria": "Salas",
+    "ano": "2025",
+    "local": "Centro, Sorocaba",
+    "area": "120 m²",
+    "destaque": false,
+    "imagemCapa": "/src/assets/images/espaco_showroom_loja_1797950600636.jpg",
+    "galeria": [
+      "/src/assets/images/espaco_showroom_loja_1797950600636.jpg",
+      "/src/assets/images/hero_sala_planejada_1797950598343.jpg"
+    ],
+    "resumo": "Nossa própria sede: divisórias translúcidas, mesa de criação monolítica e biblioteca vertical de acabamentos.",
+    "descricaoCompleta": "Concebido para traduzir a identidade da marca na prática. A organização minimalista privilegia a textura dos materiais e o conforto acústico, criando um ambiente acolhedor para apresentações executivas, escolhas de moodboards e revisões técnicas.",
+    "materiais": ["Concreto", "Freijó", "Vidro Jateado", "Marfim Friso"],
+    "prazoExecucao": "Espaço permanente",
+    "clienteTipo": "Institucional"
+  }
+]
