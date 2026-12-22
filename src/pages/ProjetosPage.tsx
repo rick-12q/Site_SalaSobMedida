@@ -23,6 +23,7 @@ function Linha({ projeto, onAbrir }: { projeto: ProjetoItem; onAbrir: (id: strin
         <span className="lista__texto">
           <strong>{projeto.titulo}</strong>
           <span>{projeto.ambiente}</span>
+          <span className="lista__conta">{projeto.fotos.length} fotos{projeto.video ? ' e vídeo' : ''}</span>
           <span className="lista__resumo">{projeto.resumo}</span>
           <span className="ligacao">{textos.verProjeto}</span>
         </span>

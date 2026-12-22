@@ -40,6 +40,7 @@ export const projetos: ProjetoItem[] = Object.entries(arquivos)
     resumo: p.resumo ?? '',
     texto: p.texto ? [p.texto].flat() : [],
     porta: acabamento(p.acabamentoDaPorta),
+    video: p.video,
     fotos: p.fotos.map((f) => (typeof f === 'string' ? { arquivo: f, descricao: p.titulo } : f)),
     mostrarNaHome: p.mostrarNaHome ?? true,
   }));

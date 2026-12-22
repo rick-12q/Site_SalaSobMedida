@@ -1,6 +1,6 @@
 /** Resolve caminhos de /public mesmo quando o site roda em uma subpasta. */
 export const arquivo = (caminho: string) =>
-  import.meta.env.BASE_URL.replace(/\/$/, '') + caminho;
+  /^https?:/.test(caminho) ? caminho : import.meta.env.BASE_URL.replace(/\/$/, '') + caminho;
 
 export const menosMovimento = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;

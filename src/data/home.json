@@ -8,6 +8,28 @@
     "convite": "Role para entrar",
     "cenas": [
       {
+        "imagem": "/fotos/capa-sala-jantar.webp",
+        "legenda": "G&F",
+        "projeto": "g-f",
+        "alt": "Sala de jantar com mesa redonda de madeira, samambaia e balcão verde",
+        "foco": [
+          0.36,
+          0.42
+        ],
+        "passagem": "porta",
+        "porta": [
+          0.112,
+          0.133,
+          0.246,
+          0.306
+        ],
+        "alvo": {
+          "x": 0.18,
+          "y": 0.22,
+          "escala": 0.155
+        }
+      },
+      {
         "video": "fachada",
         "legenda": "Rua Borba Gato, 354",
         "alt": "Fachada da loja, branca e grafite, com o móvel da marca na parede",

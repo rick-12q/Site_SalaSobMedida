@@ -7,19 +7,19 @@
     "A marcenaria respeita a arquitetura que já existia. As portas somem dentro do painel."
   ],
   "acabamentoDaPorta": "Grafite",
+  "video": "https://video.wixstatic.com/video/efc43d_6678a43a77084594b788837d6a2e396d/720p/mp4/file.mp4",
   "fotos": [
-    {
-      "arquivo": "/fotos/sala-revista-1.webp",
-      "descricao": "Sala com painel ripado contínuo da parede ao teto"
-    },
-    {
-      "arquivo": "/fotos/sala-revista-2.webp",
-      "descricao": "Mesa de jantar junto à janela"
-    },
-    {
-      "arquivo": "/fotos/sala-revista-3.webp",
-      "descricao": "Encontro do painel de madeira com a porta embutida"
-    }
+    { "arquivo": "/fotos/sala-revista-1.webp", "descricao": "Sala com painel ripado contínuo da parede ao teto" },
+    { "arquivo": "/fotos/sala-revista-2.webp", "descricao": "Mesa de jantar junto à janela" },
+    { "arquivo": "/fotos/sala-revista-3.webp", "descricao": "Encontro do painel de madeira com a porta embutida" },
+    { "arquivo": "/fotos/sala-revista-4.webp", "descricao": "Painel ripado que sobe da parede para o teto, com a TV" },
+    { "arquivo": "/fotos/sala-revista-5.webp", "descricao": "Painel visto de frente, com duas linhas de LED no teto" },
+    { "arquivo": "/fotos/sala-revista-6.webp", "descricao": "Rack suspenso e painel de madeira vistos de lado" },
+    { "arquivo": "/fotos/sala-revista-7.webp", "descricao": "Rack suspenso com a janela ao fundo" },
+    { "arquivo": "/fotos/sala-revista-8.webp", "descricao": "Porta embutida no painel, com puxador de madeira" },
+    { "arquivo": "/fotos/sala-revista-9.webp", "descricao": "Porta de correr aberta, com prateleiras na lateral" },
+    { "arquivo": "/fotos/sala-revista-10.webp", "descricao": "Prateleiras embutidas ao lado da porta" },
+    { "arquivo": "/fotos/sala-revista-11.webp", "descricao": "Cristaleira junto à janela da sala de jantar" }
   ],
   "mostrarNaHome": true,
   "rascunho": false

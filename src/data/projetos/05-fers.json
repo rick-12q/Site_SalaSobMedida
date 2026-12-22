@@ -1,25 +1,31 @@
 {
   "titulo": "Fers",
-  "ambiente": "Dormitórios",
-  "resumo": "Cada centímetro em volta da cama virou lugar para guardar.",
+  "ambiente": "Casa completa",
+  "resumo": "Cozinha, sala, quarto, banheiro e varanda num só projeto.",
   "texto": [
-    "Marcenaria sob medida para aproveitar o espaço sem pesar, com soluções que acolhem e organizam o dia.",
+    "Marcenaria sob medida para a casa inteira, com soluções que acolhem, organizam e aproveitam cada centímetro.",
     "O resultado é prático e tem a cara de quem mora ali."
   ],
   "acabamentoDaPorta": "Freijó",
+  "video": "https://video.wixstatic.com/video/efc43d_a22bf734904349ecbc4552e13841da29/720p/mp4/file.mp4",
   "fotos": [
-    {
-      "arquivo": "/fotos/fers-1.webp",
-      "descricao": "Cabeceira com armários aéreos e nicho sobre a cama"
-    },
-    {
-      "arquivo": "/fotos/fers-2.webp",
-      "descricao": "Criado-mudo suspenso junto ao painel amadeirado"
-    },
-    {
-      "arquivo": "/fotos/fers-3.webp",
-      "descricao": "Banheiro com espelho iluminado e prateleira"
-    }
+    { "arquivo": "/fotos/fers-4.webp", "descricao": "Cozinha clara com puxadores dourados e bancada escura" },
+    { "arquivo": "/fotos/fers-5.webp", "descricao": "Canto do café com armários claros" },
+    { "arquivo": "/fotos/fers-6.webp", "descricao": "Balcão de madeira com micro-ondas embutido" },
+    { "arquivo": "/fotos/fers-7.webp", "descricao": "Rack da sala com painel de madeira" },
+    { "arquivo": "/fotos/fers-1.webp", "descricao": "Cabeceira com armários aéreos e nicho sobre a cama" },
+    { "arquivo": "/fotos/fers-2.webp", "descricao": "Criado-mudo suspenso junto ao painel amadeirado" },
+    { "arquivo": "/fotos/fers-3.webp", "descricao": "Banheiro com espelho iluminado e prateleira" },
+    { "arquivo": "/fotos/fers-8.webp", "descricao": "Sofá junto ao balcão revestido de madeira" },
+    { "arquivo": "/fotos/fers-9.webp", "descricao": "Mesa de jantar com banco de canto estofado" },
+    { "arquivo": "/fotos/fers-10.webp", "descricao": "Armário grafite sob a churrasqueira" },
+    { "arquivo": "/fotos/fers-11.webp", "descricao": "Gabinete suspenso do banheiro" },
+    { "arquivo": "/fotos/fers-12.webp", "descricao": "Prateleira sobre o espelho do banheiro" },
+    { "arquivo": "/fotos/fers-13.webp", "descricao": "Nicho acima da cama" },
+    { "arquivo": "/fotos/fers-14.webp", "descricao": "Criado-mudo e armário aéreo ao lado da cama" },
+    { "arquivo": "/fotos/fers-15.webp", "descricao": "Armário da lavanderia com portas ventiladas" },
+    { "arquivo": "/fotos/fers-16.webp", "descricao": "Textura da porta e plaqueta da Sala Sob Medida" },
+    { "arquivo": "/fotos/fers-17.webp", "descricao": "Plaqueta da Sala Sob Medida no armário" }
   ],
   "mostrarNaHome": true,
   "rascunho": false

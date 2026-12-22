@@ -7,23 +7,20 @@
     "O projeto nasceu da parceria com os moradores, ouvidos do começo ao fim."
   ],
   "acabamentoDaPorta": "Sálvia",
+  "video": "https://video.wixstatic.com/video/efc43d_29ebcc941a634777a91b9a423421f3d6/720p/mp4/file.mp4",
   "fotos": [
-    {
-      "arquivo": "/fotos/gf-2.webp",
-      "descricao": "Balcão branco com banquetas de fibra e cozinha ao fundo"
-    },
-    {
-      "arquivo": "/fotos/gf-1.webp",
-      "descricao": "Bancada preta com armários brancos de puxador redondo"
-    },
-    {
-      "arquivo": "/fotos/gf-3.webp",
-      "descricao": "Balcão com nicho para eletros e portas em moldura"
-    },
-    {
-      "arquivo": "/fotos/gf-4.webp",
-      "descricao": "Detalhe das gavetas e dos puxadores pretos"
-    }
+    { "arquivo": "/fotos/gf-5.webp", "descricao": "Mesa redonda de madeira, samambaia e balcão verde" },
+    { "arquivo": "/fotos/gf-6.webp", "descricao": "Balcão branco com banquetas e planta junto à janela" },
+    { "arquivo": "/fotos/gf-7.webp", "descricao": "Estante de livros com prateleiras brancas e montantes de madeira" },
+    { "arquivo": "/fotos/gf-2.webp", "descricao": "Balcão branco com banquetas de fibra e cozinha ao fundo" },
+    { "arquivo": "/fotos/gf-1.webp", "descricao": "Bancada preta com armários brancos de puxador redondo" },
+    { "arquivo": "/fotos/gf-3.webp", "descricao": "Balcão com nicho para eletros e portas em moldura" },
+    { "arquivo": "/fotos/gf-4.webp", "descricao": "Detalhe das gavetas e dos puxadores pretos" },
+    { "arquivo": "/fotos/gf-8.webp", "descricao": "Gabinete da pia com portas em moldura" },
+    { "arquivo": "/fotos/gf-9.webp", "descricao": "Bancada de granito com portas brancas" },
+    { "arquivo": "/fotos/gf-10.webp", "descricao": "Armário branco com moldura e puxador preto" },
+    { "arquivo": "/fotos/gf-11.webp", "descricao": "Sofá diante do balcão verde" },
+    { "arquivo": "/fotos/gf-12.webp", "descricao": "Detalhe da estante de livros" }
   ],
   "mostrarNaHome": true,
   "rascunho": false

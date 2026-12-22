@@ -70,6 +70,7 @@ for (const arq of fs.readdirSync(path.join(DADOS, 'projetos')).filter((f) => f.e
   for (const campo of ['titulo', 'ambiente']) if (!p[campo]) erros.push(`${onde}: falta preencher "${campo}".`);
   if (!Array.isArray(p.fotos) || !p.fotos.length) erros.push(`${onde}: precisa de pelo menos uma foto.`);
   else p.fotos.forEach((f) => conferirArquivo(onde, typeof f === 'string' ? f : f.arquivo));
+  if (p.video && !/^https:\/\//.test(p.video)) conferirArquivo(onde, p.video);
   if (p.acabamentoDaPorta && nomes.size && !nomes.has(chave(p.acabamentoDaPorta))) erros.push(`${onde}: o acabamento "${p.acabamentoDaPorta}" não está em colecoes.json.`);
 }
 if (!publicados) erros.push('projetos: nenhum projeto publicado.');

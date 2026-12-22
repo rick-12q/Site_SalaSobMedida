@@ -6,16 +6,25 @@
     "Demandas claras desde o início permitiram desenhar a casa completa, com a cozinha como centro.",
     "Na sala, o revestimento 3D da parede da TV já existia. Decidimos não fazer painel e valorizar o que estava lá."
   ],
-  "acabamentoDaPorta": "Amêndola",
+  "acabamentoDaPorta": "Azul",
+  "video": "https://video.wixstatic.com/video/efc43d_5774f2a32cec40b3a0910aae2e29b997/720p/mp4/file.mp4",
   "fotos": [
-    {
-      "arquivo": "/fotos/br-1.webp",
-      "descricao": "Rack de madeira com frentes claras visto em perspectiva"
-    },
-    {
-      "arquivo": "/fotos/br-2.webp",
-      "descricao": "Móvel suspenso de canto curvo"
-    }
+    { "arquivo": "/fotos/br-3.webp", "descricao": "Cozinha azul com torre de eletros e azulejo branco" },
+    { "arquivo": "/fotos/br-4.webp", "descricao": "Canto da cozinha azul com armários até o teto" },
+    { "arquivo": "/fotos/br-5.webp", "descricao": "Bancada da pia com gavetas azuis e prateleiras curvas" },
+    { "arquivo": "/fotos/br-1.webp", "descricao": "Rack de madeira com frentes claras visto em perspectiva" },
+    { "arquivo": "/fotos/br-2.webp", "descricao": "Móvel suspenso de canto curvo" },
+    { "arquivo": "/fotos/br-6.webp", "descricao": "Rack de madeira com gavetas claras diante do revestimento 3D" },
+    { "arquivo": "/fotos/br-7.webp", "descricao": "Rack visto de perto, junto à janela" },
+    { "arquivo": "/fotos/br-8.webp", "descricao": "Dormitório com painéis verticais de LED ao lado da cama" },
+    { "arquivo": "/fotos/br-9.webp", "descricao": "Cabeceira entre dois painéis iluminados" },
+    { "arquivo": "/fotos/br-10.webp", "descricao": "Detalhe do painel com LED embutido" },
+    { "arquivo": "/fotos/br-11.webp", "descricao": "Guarda-roupa de portas de correr" },
+    { "arquivo": "/fotos/br-12.webp", "descricao": "Móvel suspenso de cantos curvos e prateleira" },
+    { "arquivo": "/fotos/br-13.webp", "descricao": "Gabinete sálvia do banheiro com nicho lateral" },
+    { "arquivo": "/fotos/br-14.webp", "descricao": "Prateleiras sálvia sobre parede marmorizada" },
+    { "arquivo": "/fotos/br-15.webp", "descricao": "Prateleiras com estrutura preta sobre papel de parede" },
+    { "arquivo": "/fotos/br-16.webp", "descricao": "Plaqueta da Sala Sob Medida no móvel da cozinha" }
   ],
   "mostrarNaHome": true,
   "rascunho": false

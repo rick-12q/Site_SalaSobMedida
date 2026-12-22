@@ -53,6 +53,8 @@ export interface ProjetoArquivo {
   resumo?: string;
   texto?: string | string[];
   acabamentoDaPorta?: string;
+  /** Arquivo em public/videos ou endereço https. */
+  video?: string;
   fotos: (string | FotoItem)[];
   mostrarNaHome?: boolean;
   rascunho?: boolean;
@@ -65,6 +67,7 @@ export interface ProjetoItem {
   resumo: string;
   texto: string[];
   porta: Acabamento;
+  video?: string;
   fotos: FotoItem[];
   mostrarNaHome: boolean;
 }

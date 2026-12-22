@@ -1,0 +1,31 @@
+{
+  "titulo": "Showroom",
+  "ambiente": "Loja",
+  "resumo": "Ambientes planejados com medidas reais, para casas reais.",
+  "texto": [
+    "O desejo sempre foi criar ambientes de troca e de convívio, no escritório e na casa de quem nos procura.",
+    "Cozinha, divisória, estante e mesa de atendimento foram planejadas no tamanho de uma casa de verdade."
+  ],
+  "acabamentoDaPorta": "Linho",
+  "video": "https://video.wixstatic.com/video/efc43d_314d01f8f4004efba913640be674fe27/720p/mp4/file.mp4",
+  "fotos": [
+    { "arquivo": "/fotos/showroom-estante.webp", "descricao": "Estante divisória com caixas de madeira, esculturas e plantas" },
+    { "arquivo": "/fotos/showroom-cozinha.webp", "descricao": "Cozinha com frentes sálvia e azulejo branco" },
+    { "arquivo": "/fotos/showroom-neon.webp", "descricao": "Letreiro luminoso da loja refletido na cozinha" },
+    { "arquivo": "/fotos/showroom-divisoria.webp", "descricao": "Divisória com caixas de madeira perfuradas" },
+    { "arquivo": "/fotos/showroom-nichos.webp", "descricao": "Nichos iluminados com vasos e livros" },
+    { "arquivo": "/fotos/showroom-armario.webp", "descricao": "Armário aéreo de madeira com nichos" },
+    { "arquivo": "/fotos/showroom-mesa.webp", "descricao": "Mesa posta com tampo marmorizado" },
+    { "arquivo": "/fotos/showroom-espelho.webp", "descricao": "Coluna da divisória diante de um espelho orgânico" },
+    { "arquivo": "/fotos/showroom-metal.webp", "descricao": "Estrutura metálica com fundo marmorizado" },
+    { "arquivo": "/fotos/showroom-amostras.webp", "descricao": "Mesa de atendimento com amostras de MDF" },
+    { "arquivo": "/fotos/showroom-letreiro.webp", "descricao": "Letreiro da Sala Sob Medida atrás da estante, em preto e branco" },
+    { "arquivo": "/fotos/showroom-atendimento.webp", "descricao": "Mesa de atendimento com painel de madeira" },
+    { "arquivo": "/fotos/showroom-portas.webp", "descricao": "Portas de madeira com o veio contínuo" },
+    { "arquivo": "/fotos/showroom-bancada.webp", "descricao": "Bancada da cozinha com frentes sálvia" },
+    { "arquivo": "/fotos/showroom-encontro.webp", "descricao": "Encontro de duas portas no canto do armário" },
+    { "arquivo": "/fotos/showroom-amostras-claras.webp", "descricao": "Amostras de acabamentos claros enfileiradas" }
+  ],
+  "mostrarNaHome": true,
+  "rascunho": false
+}

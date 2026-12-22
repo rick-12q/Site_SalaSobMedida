@@ -1,8 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { ProjetoItem } from '../types';
 import { projetosPagina as textos } from '../lib/conteudo';
 import { Foto } from './Foto';
+import { VideoProjeto } from './VideoProjeto';
 
 interface Props { projeto: ProjetoItem | null; onFechar: () => void; onPedir: (titulo: string) => void }
 
@@ -52,8 +53,13 @@ export function ProjetoDialogo({ projeto, onFechar, onPedir }: Props) {
             <button type="button" className="botao botao--claro" onClick={() => onPedir(projeto.titulo)}>{textos.botao}</button>
           </div>
           <div className="projeto__fotos">
-            <div className="projeto__trilho" ref={trilho} tabIndex={0} role="group" aria-label={`Fotos do projeto ${projeto.titulo}`}>
-              {projeto.fotos.map((f, i) => <Foto key={f.arquivo} src={f.arquivo} alt={f.descricao} prioridade={i === 0} />)}
+            <div className="projeto__trilho" ref={trilho} tabIndex={0} role="group" aria-label={`Fotos e vídeo do projeto ${projeto.titulo}`}>
+              {projeto.fotos.map((f, i) => (
+                <Fragment key={f.arquivo}>
+                  <Foto src={f.arquivo} alt={f.descricao} prioridade={i === 0} />
+                  {i === 0 && projeto.video && <VideoProjeto src={projeto.video} capa={projeto.fotos[1]?.arquivo ?? f.arquivo} titulo={projeto.titulo} />}
+                </Fragment>
+              ))}
             </div>
             {projeto.fotos.length > 1 && <div className="projeto__setas">
               <button type="button" onClick={() => andar(-1)} aria-label="Foto anterior"><ArrowLeft /></button>

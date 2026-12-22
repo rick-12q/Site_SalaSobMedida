@@ -7,11 +7,9 @@
     "Segundo parágrafo, se precisar."
   ],
   "acabamentoDaPorta": "Noce",
+  "video": "/videos/nome-do-video.mp4",
   "fotos": [
-    {
-      "arquivo": "/fotos/nome-da-foto.webp",
-      "descricao": "O que aparece na foto"
-    }
+    { "arquivo": "/fotos/nome-da-foto.webp", "descricao": "O que aparece na foto" }
   ],
   "mostrarNaHome": true,
   "rascunho": false

@@ -4,12 +4,13 @@ import { Foto } from './Foto';
 import { escuro, pintura } from './Movel';
 
 /** Distribui qualquer quantidade de portas em fileiras completas de 12 colunas. */
-const FILEIRAS: Record<number, number[]> = { 1: [12], 2: [5, 7], 3: [5, 4, 3], 4: [7, 5, 5, 7] };
+const FILEIRAS: Record<number, number[]> = { 1: [12], 2: [5, 7], 3: [5, 4, 3] };
 function larguras(total: number) {
   const saida: number[] = [];
-  for (let resta = total; resta > 0; ) {
-    const n = resta === 4 ? 4 : resta >= 3 && saida.length % 5 === 0 ? 3 : Math.min(2, resta);
-    saida.push(...FILEIRAS[n]);
+  for (let resta = total, linha = 0; resta > 0; linha++) {
+    const n = resta === 4 ? 2 : Math.min(3, resta);
+    // a fileira seguinte vem espelhada, para as emendas não se alinharem
+    saida.push(...(linha % 2 ? [...FILEIRAS[n]].reverse() : FILEIRAS[n]));
     resta -= n;
   }
   return saida;

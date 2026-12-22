@@ -27,6 +27,7 @@ Tudo o que é texto, foto, projeto ou acabamento está nesta pasta. Você não p
   "resumo": "Uma frase que aparece na lista e atrás da porta.",
   "texto": ["Primeiro parágrafo.", "Segundo parágrafo."],
   "acabamentoDaPorta": "Sálvia",
+  "video": "/videos/cozinha-ana.mp4",
   "fotos": [
     { "arquivo": "/fotos/cozinha-ana-1.webp", "descricao": "Cozinha com ilha" },
     { "arquivo": "/fotos/cozinha-ana-2.webp", "descricao": "Detalhe da gaveta" }
@@ -37,6 +38,7 @@ Tudo o que é texto, foto, projeto ou acabamento está nesta pasta. Você não p
 ```
 
 - **`fotos`**: a primeira é a capa. A `descricao` é lida para quem não enxerga a imagem.
+- **`video`** (opcional): arquivo `.mp4` em `public/videos` ou um endereço `https`. Aparece depois da primeira foto e toca sem som. Prefira até 10 MB. Sem vídeo, apague a linha.
 - **`ambiente`**: um nome novo cria um filtro novo na página.
 - **`acabamentoDaPorta`**: qualquer nome da lista de `colecoes.json`.
 - **`mostrarNaHome`**: `false` deixa o projeto só na página Projetos. A home mostra até a `quantidade` definida em `home.json`, no bloco `armario`.
@@ -83,6 +85,7 @@ Regra que resolve quase tudo: vírgula entre os itens, **sem** vírgula depois d
 
 `travessia.cenas`, em `home.json`. Legenda e textos podem ser trocados à vontade. Os números posicionam a câmera: a largura da cena vale 1 e a altura de um vídeo em pé vale 1,78.
 
+- `imagem`: use no lugar de `video` quando a cena é uma foto. A primeira cena é a capa do site.
 - `video`: nome base em `public/videos`. São 4 arquivos: `-largo` e `-alto`, em `.mp4` e `.webp`.
 - `alvo`: onde a próxima cena se encaixa. `x` e `y` são o ponto e `escala` é o tamanho.
 - `passagem`: `aproximar` (mesmo lugar, mais perto), `porta` (entra por um vão) ou `luz` (última cena).

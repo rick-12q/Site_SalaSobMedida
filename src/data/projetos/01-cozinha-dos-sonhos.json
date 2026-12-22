@@ -8,18 +8,15 @@
   ],
   "acabamentoDaPorta": "Noce",
   "fotos": [
-    {
-      "arquivo": "/fotos/cozinha-sonhos-1.webp",
-      "descricao": "Cozinha com ilha central de madeira e armários claros"
-    },
-    {
-      "arquivo": "/fotos/cozinha-sonhos-2.webp",
-      "descricao": "Bancada preta com LED e portas de vidro refletivo"
-    },
-    {
-      "arquivo": "/fotos/cozinha-sonhos-3.webp",
-      "descricao": "Detalhe da porta de vidro com copos iluminados"
-    }
+    { "arquivo": "/fotos/cozinha-sonhos-1.webp", "descricao": "Cozinha com ilha central de madeira e armários claros" },
+    { "arquivo": "/fotos/cozinha-sonhos-2.webp", "descricao": "Bancada preta com LED e portas de vidro refletivo" },
+    { "arquivo": "/fotos/cozinha-sonhos-3.webp", "descricao": "Detalhe da porta de vidro com copos iluminados" },
+    { "arquivo": "/fotos/cozinha-sonhos-4.webp", "descricao": "Ilha de madeira vista de frente, com a cozinha ao fundo" },
+    { "arquivo": "/fotos/cozinha-sonhos-5.webp", "descricao": "Torre com forno e micro-ondas ao lado da geladeira" },
+    { "arquivo": "/fotos/cozinha-sonhos-6.webp", "descricao": "Nicho aberto na lateral da ilha" },
+    { "arquivo": "/fotos/cozinha-sonhos-7.webp", "descricao": "Armário basculante aberto, com LED sobre os copos" },
+    { "arquivo": "/fotos/cozinha-sonhos-8.webp", "descricao": "Cooktop e gavetas com puxador preto" },
+    { "arquivo": "/fotos/cozinha-sonhos-9.webp", "descricao": "Nicho de madeira com potes de mantimentos" }
   ],
   "mostrarNaHome": true,
   "rascunho": false

@@ -144,6 +144,7 @@ export function Travessia({ dados, onProjeto }: Props) {
             className="travessia__poster"
             src={arquivo(cenas[0].video ? `/videos/${cenas[0].video}-alto.webp` : cenas[0].imagem!)}
             alt={cenas[0].alt}
+            style={{ objectPosition: cenas[0].imagem ? '24% 32%' : undefined }}
             fetchPriority="high"
           />
         </picture>

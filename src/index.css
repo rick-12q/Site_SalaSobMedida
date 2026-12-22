@@ -230,6 +230,7 @@
 .lista__texto { display: grid; gap: .3rem; justify-items: start; }
 .lista__texto strong { font-family: var(--slab); font-weight: 420; font-size: clamp(2rem, 3.6vw, 3.4rem); letter-spacing: -.035em; line-height: 1.05; }
 .lista__texto > span:nth-child(2) { color: var(--madeira); font-weight: 650; }
+.lista__conta { color: var(--tinta-2); font-size: .95rem; }
 .lista__resumo { margin-top: .8rem; max-width: 34ch; }
 
 /* diálogo do projeto */
@@ -242,11 +243,13 @@
 .projeto__texto { padding: 1.4rem var(--lado) clamp(2rem, 4vw, 3.5rem); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 2.5rem; }
 .projeto__texto p { margin-top: 1rem; max-width: 40ch; }
 .projeto__texto .projeto__categoria { color: var(--gelo); font-weight: 600; margin-top: .6rem; }
+.projeto__fechar:focus-visible, .projeto .botao:focus-visible { outline-offset: 3px; }
 .projeto__fechar { font-weight: 650; padding: .7rem 0; }
 .projeto__fechar:hover { color: var(--gelo); }
 .projeto__fotos { position: relative; min-width: 0; height: 100dvh; position: sticky; top: 0; }
 .projeto__trilho { display: flex; gap: 10px; height: 100%; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
-.projeto__trilho .foto { flex: none; height: 100%; width: auto; aspect-ratio: 1; max-width: 88%; scroll-snap-align: start; }
+.projeto__trilho .foto { flex: none; height: 100%; width: auto; aspect-ratio: auto 1; max-width: 88%; scroll-snap-align: start; }
+.projeto__video { flex: none; height: 100%; width: auto; aspect-ratio: 9/16; object-fit: cover; background: #11171b; scroll-snap-align: start; }
 .projeto__setas { position: absolute; right: 1rem; bottom: 1rem; display: flex; gap: 4px; }
 .projeto__setas button { width: 3.4rem; height: 3.4rem; display: grid; place-items: center; background: var(--papel); color: var(--tinta); border-radius: 2px; transition: background-color .3s; }
 .projeto__setas button:hover { background: var(--gelo); }
@@ -358,7 +361,7 @@
   .projeto__fotos { position: relative; height: auto; order: -1; align-self: start; }
   .projeto__grade { grid-template-rows: auto 1fr; }
   .projeto__trilho { height: 88vw; max-height: 60dvh; }
-  .projeto__texto { padding-top: 0; }
+  .projeto__texto { padding-top: 1.6rem; }
   .projeto__fechar { position: fixed; top: .8rem; right: .8rem; z-index: 2; background: var(--papel); color: var(--tinta); padding: .7rem 1.1rem; border-radius: 2px; }
   .lista button, .lista li:nth-child(even) button { grid-template-columns: minmax(0, 1fr); }
   .lista li:nth-child(even) .lista__texto { order: 0; }
