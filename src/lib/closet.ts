@@ -422,7 +422,7 @@ export async function criarCloset(
   let aspecto = 1;
   const montarCaminho = () => {
     const emPe = aspecto < 0.95;
-    const longe = emPe ? Math.max(5.2, 1.62 / (Math.tan(MathUtils.degToRad(35)) * aspecto)) : Math.max(5, 7.4 / aspecto);
+    const longe = emPe ? Math.max(5.2, 1.62 / (Math.tan(MathUtils.degToRad(35)) * aspecto)) : Math.max(5, 6.6 / aspecto);
     poses = [
       { p: 0, x: 0, y: 1.5, z: longe, giro: 0, dx: emPe ? 0 : 0.17, dy: emPe ? 0.18 : 0 },
       { p: 0.95, x: 0, y: 1.5, z: 0.5, giro: 0, dx: 0, dy: 0 },
@@ -433,7 +433,7 @@ export async function criarCloset(
       const zAlvo = centro(i) + (emPe ? s * xg : 0);
       const pose = {
         x: -s * (emPe ? 1.12 : 0.98), y: emPe ? 1.42 : 1.46, z: zAlvo + (emPe ? 0.2 : 0.55),
-        giro: -s * (Math.PI / 2 - (emPe ? 0.07 : 0.22)), dx: emPe ? 0 : 0.15, dy: emPe ? -0.13 : -0.115,
+        giro: -s * (Math.PI / 2 - (emPe ? 0.07 : 0.22)), dx: emPe ? 0 : MathUtils.lerp(0.23, 0.15, suave(1.1, 1.75, aspecto)), dy: emPe ? -0.13 : -0.115,
       };
       poses.push({ p: paradas[i] - 0.22, ...pose }, { p: paradas[i] + 0.22, ...pose, z: pose.z - 0.07 });
     });
@@ -450,7 +450,8 @@ export async function criarCloset(
     renderer.setPixelRatio(nitidez);
     renderer.setSize(l, a, false);
     camera.aspect = aspecto;
-    camera.fov = aspecto < 0.95 ? 70 : 50;
+    // janelas mais quadradas pedem uma lente mais aberta, para a ficha não cobrir a foto
+    camera.fov = aspecto < 0.95 ? 70 : MathUtils.lerp(64, 50, suave(1, 1.75, aspecto));
     montarCaminho();
   };
   medir();

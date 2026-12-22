@@ -79,9 +79,9 @@ export default function ClosetProjetos({ aberto, onAbrir, onLista }: Props) {
       if (!c) return;
       const dt = Math.min(0.1, relogio ? (agora - relogio) / 1000 : 0.016);
       relogio = agora;
-      // média móvel do tempo por quadro: se passar de 24 ms, alivia
+      // média móvel do tempo por quadro: se ficar abaixo de 25 quadros por segundo, alivia
       if (dt < 0.1) ritmo += (dt - ritmo) * 0.04;
-      if (ritmo > 0.024) {
+      if (ritmo > 0.04) {
         ritmo = 0.012;
         c.aliviar();
         sujo = true;
