@@ -31,19 +31,26 @@ export function Topo({ site, pagina, onNavegar }: Props) {
 
   useEffect(() => {
     if (!aberto) return;
-    document.documentElement.style.overflow = 'hidden';
     const tecla = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setAberto(false);
         botao.current?.focus();
       }
     };
+    const fora = (e: PointerEvent) => {
+      if (!(e.target as Element).closest('.topo__nav, .topo__menu')) setAberto(false);
+    };
+    const inicio = window.scrollY;
+    const rolou = () => Math.abs(window.scrollY - inicio) > 40 && setAberto(false);
+    document.addEventListener('pointerdown', fora);
+    window.addEventListener('scroll', rolou, { passive: true });
     const largo = window.matchMedia('(min-width: 960px)');
     const fechar = () => largo.matches && setAberto(false);
     window.addEventListener('keydown', tecla);
     largo.addEventListener('change', fechar);
     return () => {
-      document.documentElement.style.overflow = '';
+      document.removeEventListener('pointerdown', fora);
+      window.removeEventListener('scroll', rolou);
       window.removeEventListener('keydown', tecla);
       largo.removeEventListener('change', fechar);
     };
@@ -56,7 +63,7 @@ export function Topo({ site, pagina, onNavegar }: Props) {
   };
 
   return (
-    <header className="topo" data-escondido={escondido && !aberto} data-sobre-foto={sobreFoto && !aberto} data-aberto={aberto}>
+    <header className="topo" data-escondido={escondido && !aberto} data-sobre-foto={sobreFoto} data-aberto={aberto}>
       <a className="marca" href="#home" onClick={ir('home')} aria-label={`${site.marca}, página inicial`}>
         <b>sala</b>
         <span>sob medida</span>
@@ -72,13 +79,12 @@ export function Topo({ site, pagina, onNavegar }: Props) {
         {aberto ? 'Fechar' : 'Menu'}
       </button>
       <nav id="menu" className="topo__nav" aria-label="Principal">
-        {site.navegacao.map((n, i) => (
+        {site.navegacao.map((n) => (
           <a
             key={n.id}
             href={`#${n.id}`}
             onClick={ir(n.id)}
             aria-current={pagina === n.id ? 'page' : undefined}
-            style={{ '--i': i } as React.CSSProperties}
           >
             {n.label}
           </a>

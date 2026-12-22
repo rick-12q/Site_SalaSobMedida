@@ -326,13 +326,18 @@
 ::view-transition-group(topo) { z-index: 2; }
 
 @media (max-width: 959px) {
-  .topo__menu { display: block; z-index: 2; }
-  .marca { z-index: 2; }
-  .topo__nav { position: fixed; inset: 0; height: 100dvh; flex-direction: column; justify-content: flex-end; gap: 0; padding: 6rem var(--lado) 2.5rem; background: var(--coluna); color: #fff; visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path .6s var(--porta), visibility 0s .6s; overflow-y: auto; }
-  .topo__nav a { font-family: var(--slab); font-size: clamp(1.8rem, 8.5vw, 2.8rem); font-weight: 420; letter-spacing: -.03em; line-height: 1.15; width: fit-content; }
-  .topo[data-aberto="true"] { color: #fff; background: transparent; transform: none; }
-  .topo[data-aberto="true"] .topo__nav { visibility: visible; clip-path: inset(0); transition: clip-path .6s var(--porta); }
-  .topo[data-aberto="true"] .topo__nav a { animation: sobe .7s calc(.15s + var(--i) * 45ms) var(--sai) backwards; }
+  .topo { padding-block: .8rem; }
+  .marca b { font-size: 1.45rem; }
+  .marca span { font-size: .7rem; }
+  .topo__menu { display: block; font-size: .95rem; font-weight: 550; }
+  /* painel pequeno, preso ao botão */
+  .topo__nav { position: absolute; top: calc(100% - .3rem); right: var(--lado); width: 12.5rem; max-height: calc(100dvh - 5.5rem); overflow-y: auto; flex-direction: column; gap: 0; padding: .4rem 1.1rem; background: var(--papel); color: var(--tinta); border-radius: 3px; box-shadow: 0 14px 32px -12px rgb(20 28 33 / .38); visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path .32s var(--sai), visibility 0s .32s; }
+  .topo__nav a { display: flex; align-items: center; min-height: 2.75rem; padding: 0; font-size: .95rem; font-weight: 500; }
+  .topo__nav a + a { border-top: 1px solid rgb(26 33 38 / .1); }
+  .topo__nav a::after { display: none; }
+  .topo__nav a[aria-current] { color: var(--madeira); font-weight: 650; }
+  .topo__nav a:focus-visible { outline-offset: -3px; }
+  .topo[data-aberto="true"] .topo__nav { visibility: visible; clip-path: inset(0 -3rem -3rem); transition: clip-path .32s var(--sai); }
 
   .travessia { height: calc(var(--cenas) * 95vh + 100vh); }
   .travessia__rodape { grid-template-columns: 1fr auto; gap: .8rem; }
