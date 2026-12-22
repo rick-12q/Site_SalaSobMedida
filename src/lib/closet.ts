@@ -1,8 +1,9 @@
 import {
   AdditiveBlending, BoxGeometry, CanvasTexture, Color, DirectionalLight, Fog, Group, HemisphereLight, MathUtils, Mesh,
   MeshBasicMaterial, MeshLambertMaterial, MirroredRepeatWrapping, PerspectiveCamera, PlaneGeometry, PointLight,
-  Raycaster, Scene, SRGBColorSpace, Texture, Vector2, WebGLRenderer, type Material,
+  Raycaster, Scene, type BufferGeometry, type Object3D, SRGBColorSpace, Texture, Vector2, WebGLRenderer, type Material,
 } from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { Acabamento, ProjetoItem } from '../types';
 import { arquivo, suave } from './util';
 
@@ -28,6 +29,8 @@ export interface Closet {
   desenhar: (posicao: number, foco: number, alvo: number, mouse: [number, number]) => void;
   tocar: (x: number, y: number) => string | null;
   medir: () => void;
+  /** Reduz um pouco a nitidez quando o aparelho não acompanha. */
+  aliviar: () => void;
   destruir: () => void;
 }
 
@@ -86,7 +89,7 @@ export async function criarCloset(
     const t = guardar(new CanvasTexture(c));
     t.colorSpace = SRGBColorSpace;
     t.wrapS = t.wrapT = MirroredRepeatWrapping;
-    t.anisotropy = 8;
+    t.anisotropy = 4;
     texturas.set(a.nome, t);
     if (a.foto) {
       carregar(a.foto).then((i) => {
@@ -99,33 +102,75 @@ export async function criarCloset(
     }
     return t;
   };
-  /** Repete o veio na escala real: um metro de altura por repetição. */
-  const mdf = (nome: string | Acabamento, l = 1, a = 1, tom = 1, deitado = false) => {
+  /** Material e escala do veio. A escala vai para a geometria, assim o material é um só por acabamento. */
+  interface Pele { material: Material; u: number; v: number; deitado: boolean }
+  const peles = new Map<string, Material>();
+  const mdf = (nome: string | Acabamento, l = 1, a = 1, tom = 1, deitado = false): Pele => {
     const ac = typeof nome === 'string' ? acabamento(nome) : nome;
-    const t = guardar(texturaDe(ac).clone());
-    t.repeat.set((deitado ? a : l) / 0.8, (deitado ? l : a) / 1.05);
-    if (deitado) t.rotation = Math.PI / 2;
-    t.offset.set((l * 7.3) % 1, (a * 3.1) % 1);
-    return guardar(new MeshLambertMaterial({ map: t, color: new Color(tom, tom, tom) }));
+    const chave = `${ac.nome}|${tom}`;
+    let material = peles.get(chave);
+    if (!material) {
+      material = guardar(new MeshLambertMaterial({ map: texturaDe(ac), color: new Color(tom, tom, tom) }));
+      peles.set(chave, material);
+    }
+    return { material, u: l / 0.8, v: a / 1.05, deitado };
   };
   const preto = guardar(new MeshLambertMaterial({ color: '#15191c' }));
   const led = guardar(new MeshBasicMaterial({ color: '#ffe2b4', fog: false }));
 
   const caixa = guardar(new BoxGeometry(1, 1, 1));
   const plano = guardar(new PlaneGeometry(1, 1));
-  const bloco = (pai: Group | Scene, m: Material, l: number, a: number, f: number, x: number, y: number, z: number) => {
-    const o = new Mesh(caixa, m);
+  let semente = 0;
+  const peca = (base: BufferGeometry, m: Material | Pele) => {
+    if (!('material' in m)) return new Mesh(base, m);
+    const g = base.clone();
+    const uv = g.attributes.uv;
+    // desloca o veio de cada peça, para não haver duas iguais lado a lado
+    const [du, dv] = [(semente * 0.37) % 1, (semente++ * 0.23) % 1];
+    for (let k = 0; k < uv.count; k++) {
+      const u = uv.getX(k), v = uv.getY(k);
+      uv.setXY(k, (m.deitado ? v * m.v : u * m.u) + du, (m.deitado ? u * m.u : v * m.v) + dv);
+    }
+    return new Mesh(g, m.material);
+  };
+  const por = (pai: Object3D, o: Mesh, l: number, a: number, f: number, x: number, y: number, z: number) => {
     o.scale.set(l, a, f);
     o.position.set(x, y, z);
     pai.add(o);
     return o;
   };
-  const folha = (pai: Group | Scene, m: Material, l: number, a: number, x: number, y: number, z: number) => {
-    const o = new Mesh(plano, m);
-    o.scale.set(l, a, 1);
-    o.position.set(x, y, z);
-    pai.add(o);
-    return o;
+  const bloco = (pai: Object3D, m: Material | Pele, l: number, a: number, f: number, x: number, y: number, z: number) =>
+    por(pai, peca(caixa, m), l, a, f, x, y, z);
+  const folha = (pai: Object3D, m: Material | Pele, l: number, a: number, x: number, y: number, z: number) =>
+    por(pai, peca(plano, m), l, a, 1, x, y, z);
+
+  /** Funde as peças paradas que usam o mesmo material. De centenas de desenhos por quadro para poucas dezenas. */
+  const fundir = (raiz: Object3D, moveis: Set<Object3D>) => {
+    raiz.updateMatrixWorld(true);
+    const inversa = raiz.matrixWorld.clone().invert();
+    const lotes = new Map<Material, Mesh[]>();
+    const visitar = (o: Object3D) => {
+      if (o !== raiz && moveis.has(o)) return;
+      if (o instanceof Mesh && !(o.material as Material).transparent) {
+        const lote = lotes.get(o.material as Material) ?? [];
+        lote.push(o);
+        lotes.set(o.material as Material, lote);
+      }
+      o.children.forEach(visitar);
+    };
+    visitar(raiz);
+    lotes.forEach((lote, material) => {
+      if (lote.length < 2) return;
+      const partes = lote.map((o) => o.geometry.clone().applyMatrix4(inversa.clone().multiply(o.matrixWorld)));
+      const junto = mergeGeometries(partes);
+      partes.forEach((g) => g.dispose());
+      if (!junto) return;
+      lote.forEach((o) => {
+        if (o.geometry !== caixa && o.geometry !== plano) o.geometry.dispose();
+        o.removeFromParent();
+      });
+      raiz.add(new Mesh(guardar(junto), material));
+    });
   };
 
   const gradiente = (pinta: (g: CanvasRenderingContext2D) => void) => {
@@ -212,6 +257,7 @@ export async function criarCloset(
     bloco(g, preto, deitado ? a : 0.014, deitado ? 0.014 : a, 0.022, x, y, 0.024);
 
   const clicaveis: Mesh[] = [];
+  const somb = guardar(new MeshBasicMaterial({ map: sombra, transparent: true, depthWrite: false }));
   const nichos = projetos.map((p, i) => {
     const s = lado(i);
     const g = modulo(i, s);
@@ -234,12 +280,11 @@ export async function criarCloset(
 
     const luzes: MeshBasicMaterial[] = [];
     const quadros: MeshBasicMaterial[] = [];
+    const halo = guardar(new MeshBasicMaterial({ map: brilho, blending: AdditiveBlending, transparent: true, depthWrite: false }));
+    luzes.push(halo);
     const canto = (x: number, y: number, l: number, a: number, f: number, k: number) => {
       bloco(g, led, l - 0.06, 0.008, 0.014, x, y + a / 2 - 0.006, -0.06);
-      const halo = guardar(new MeshBasicMaterial({ map: brilho, blending: AdditiveBlending, transparent: true, depthWrite: false }));
       folha(g, halo, l, a, x, y, -FUNDO + 0.004);
-      luzes.push(halo);
-      const somb = guardar(new MeshBasicMaterial({ map: sombra, transparent: true, depthWrite: false }));
       const ys = y - a / 2 + f / 2 + 0.004;
       folha(g, somb, f * 1.34, f * 1.34, x, ys - 0.015, -FUNDO + 0.01);
       const mat = guardar(new MeshBasicMaterial({ color: '#4a3a2c' }));
@@ -364,6 +409,12 @@ export async function criarCloset(
     return { g, s };
   });
 
+  // ---------- o que se move fica de fora da fusão ----------
+  const gavetas = nichos.map((x) => x.gaveta);
+  const folhas = portas.map((x) => x.g);
+  const moveis = new Set<Object3D>([fora, ...gavetas, ...folhas, ...clicaveis]);
+  [cena, fora, ...gavetas, ...folhas].forEach((raiz) => fundir(raiz, moveis));
+
   // ---------- caminho da câmera ----------
   const paradas = projetos.map((_, i) => 1.85 + i * 1.3);
   const percurso = paradas[n - 1] + 1.75;
@@ -392,10 +443,11 @@ export async function criarCloset(
     );
   };
 
+  let nitidez = Math.min(window.devicePixelRatio || 1, pequeno ? 2 : 1.6);
   const medir = () => {
     const l = Math.max(1, canvas.clientWidth), a = Math.max(1, canvas.clientHeight);
     aspecto = l / a;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pequeno ? 2 : 1.6));
+    renderer.setPixelRatio(nitidez);
     renderer.setSize(l, a, false);
     camera.aspect = aspecto;
     camera.fov = aspecto < 0.95 ? 70 : 50;
@@ -470,6 +522,11 @@ export async function criarCloset(
     paradas,
     desenhar,
     medir,
+    aliviar: () => {
+      if (nitidez <= 0.8) return;
+      nitidez = Math.max(0.8, nitidez * 0.8);
+      medir();
+    },
     tocar: (x, y) => {
       raio.setFromCamera(new Vector2(x * 2 - 1, 1 - y * 2), camera);
       raio.far = 4.2;

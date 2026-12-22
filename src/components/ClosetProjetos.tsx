@@ -70,7 +70,7 @@ export default function ClosetProjetos({ aberto, onAbrir, onLista }: Props) {
   useEffect(() => {
     const sec = secao.current, el = canvas.current;
     if (!sec || !el) return;
-    let vivo = true, quadro = 0, relogio = 0, atual = -1, sujo = true, visivel = true;
+    let vivo = true, quadro = 0, relogio = 0, ritmo = 0.012, atual = -1, sujo = true, visivel = true;
     const mouse: [number, number] = [0, 0], alvoMouse: [number, number] = [0, 0];
 
     const passo = (agora: number) => {
@@ -79,6 +79,13 @@ export default function ClosetProjetos({ aberto, onAbrir, onLista }: Props) {
       if (!c) return;
       const dt = Math.min(0.1, relogio ? (agora - relogio) / 1000 : 0.016);
       relogio = agora;
+      // média móvel do tempo por quadro: se passar de 24 ms, alivia
+      if (dt < 0.1) ritmo += (dt - ritmo) * 0.04;
+      if (ritmo > 0.024) {
+        ritmo = 0.012;
+        c.aliviar();
+        sujo = true;
+      }
       const r = sec.getBoundingClientRect();
       const meta = limitar(-r.top / Math.max(1, r.height - window.innerHeight)) * c.percurso;
       if (atual < 0) atual = meta;
