@@ -1,47 +1,32 @@
-# Como editar textos e fotos do site
+# Como editar o site
 
-Toda a estrutura de conteúdo da **Sala Sob Medida** foi organizada em arquivos `.json` simples dentro de `src/data/`, para que você consiga atualizar informações sem precisar mexer no código dos componentes React.
-
-## 1. Onde editar os textos
-
-| Arquivo | O que ele controla |
+| Arquivo | Controla |
 | :--- | :--- |
-| `src/data/site.json` | Nome da marca, telefone, WhatsApp, e-mail, endereço, horários, redes sociais e links do menu. |
-| `src/data/home.json` | Textos da capa (Hero), números em destaque, manifesto, marquise e pilares da página inicial. |
-| `src/data/espaco.json` | História do showroom, ambientes em exposição e etapas do processo de atendimento. |
-| `src/data/projetos.json` | Lista completa de projetos (título, categoria, local, área, materiais, descrição e fotos). |
-| `src/data/colecoes.json` | Moodboards e cartela de acabamentos MDF (nome, código, cor em hexadecimal e textura). |
-| `src/data/politica.json` | Destaques, cláusulas de garantia, entrega expressa em 30 dias, pós-venda e perguntas frequentes. |
+| `site.json` | Telefone, e-mail, endereço, horários, redes, menu e crédito do rodapé |
+| `home.json` | Capa (a visita que anda com a rolagem) e textos da home |
+| `espaco.json` | Página O espaço |
+| `projetos.json` | Projetos, fotos e o acabamento de cada porta |
+| `colecoes.json` | Os 35 acabamentos e as 6 combinações |
+| `politica.json` | Prazo, garantias e perguntas |
 
-## 2. Como adicionar novas fotos
+As fotos ficam em `public/fotos`. No JSON, o caminho começa com `/fotos/`.
 
-1. Coloque suas novas imagens (`.jpg`, `.webp` ou `.png`) dentro da pasta:
-   ```text
-   public/fotos/
-   ```
-   Exemplo: `public/fotos/cozinha-alphaville.jpg`.
+## Novo projeto
 
-2. No arquivo `src/data/projetos.json` (ou `colecoes.json` / `espaco.json`), aponte o caminho da foto começando com `/fotos/`:
-   ```json
-   "imagemCapa": "/fotos/cozinha-alphaville.jpg",
-   "galeria": [
-     "/fotos/cozinha-alphaville.jpg",
-     "/fotos/cozinha-alphaville-detalhe.jpg"
-   ]
-   ```
+Copie um bloco de `projetos.json` e troque os dados. `porta` aceita `noce`, `freijo`, `salvia`, `grafite` ou `amendola`. Os filtros da página se atualizam sozinhos.
 
-3. Salve o arquivo — o site atualiza automaticamente no desenvolvimento e inclui as imagens no build final (`npm run build`).
+## Horários
 
-## 3. Como adicionar um novo projeto
+Em `site.json`, preencha `horarios`. Vazio, o bloco não aparece:
 
-Copie um bloco existente dentro do array `[ ... ]` de `src/data/projetos.json`, cole no final (com uma vírgula antes) e altere os campos `id`, `slug`, `titulo`, `categoria`, `imagemCapa`, `materiais` e textos.
+```json
+"horarios": [{ "dias": "Segunda a sexta", "horario": "9h às 18h" }]
+```
 
-As categorias recomendadas para os filtros funcionarem automaticamente são:
-- `Salas`
-- `Cozinhas`
-- `Dormitórios`
-- `Escritórios`
-- `Áreas Gourmet`
-- `Banheiros`
+## Cenas da capa
 
-Se você criar uma categoria nova, o botão de filtro aparecerá automaticamente na página **Projetos**.
+Cada item de `travessia.cenas` é uma foto quadrada. `alvo` diz onde a próxima foto se encaixa nela, de 0 a 1: `x` e `y` são o centro e `escala` é o tamanho.
+
+- `aproximar`: a próxima foto mostra o mesmo ambiente mais de perto.
+- `porta`: a câmera entra por um vão. `porta` traz os limites dele: esquerda, topo, direita e base.
+- `luz`: a última cena, que termina no claro.

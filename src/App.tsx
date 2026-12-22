@@ -1,135 +1,115 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import siteJson from './data/site.json';
 import homeJson from './data/home.json';
 import espacoJson from './data/espaco.json';
 import projetosJson from './data/projetos.json';
 import colecoesJson from './data/colecoes.json';
 import politicaJson from './data/politica.json';
-import type {
-  ColecaoItem,
-  EspacoData,
-  HomeData,
-  PageId,
-  PoliticaData,
-  ProjetoItem,
-  SiteData,
-} from './types';
-import { Header } from './components/Header';
-import { Footer } from './components/Footer';
-import { ProjectModal } from './components/ProjectModal';
+import type { ColecoesData, EspacoData, HomeData, PageId, PoliticaData, ProjetoItem, SiteData } from './types';
+import { Topo } from './components/Topo';
+import { Rodape } from './components/Rodape';
+import { ProjetoDialogo } from './components/ProjetoDialogo';
 import { HomePage } from './pages/HomePage';
 import { EspacoPage } from './pages/EspacoPage';
 import { ProjetosPage } from './pages/ProjetosPage';
 import { ColecoesPage } from './pages/ColecoesPage';
 import { PoliticaPage } from './pages/PoliticaPage';
 import { ContatoPage } from './pages/ContatoPage';
+import { menosMovimento } from './lib/util';
 
-const siteData = siteJson as SiteData;
-const homeData = homeJson as HomeData;
-const espacoData = espacoJson as EspacoData;
-const projetosData = projetosJson as ProjetoItem[];
-const colecoesData = colecoesJson as ColecaoItem[];
-const politicaData = politicaJson as PoliticaData;
+const site = siteJson as SiteData;
+const home = homeJson as HomeData;
+const espaco = espacoJson as EspacoData;
+const projetos = projetosJson as ProjetoItem[];
+const colecoes = colecoesJson as ColecoesData;
+const politica = politicaJson as PoliticaData;
 
-const VALID_PAGES: PageId[] = [
-  'home',
-  'espaco',
-  'projetos',
-  'colecoes',
-  'politica',
-  'contato',
-];
-
-function getInitialPage(): PageId {
-  if (typeof window === 'undefined') return 'home';
-  const hash = window.location.hash.replace('#', '').trim().toLowerCase();
-  if (VALID_PAGES.includes(hash as PageId)) {
-    return hash as PageId;
-  }
-  return 'home';
-}
+const lerRota = (): { pagina: PageId; projeto: string | null } => {
+  const [p, item] = window.location.hash.replace('#', '').toLowerCase().split('/');
+  const pagina = site.navegacao.some((n) => n.id === p) ? (p as PageId) : 'home';
+  return { pagina, projeto: pagina === 'projetos' && projetos.some((x) => x.id === item) ? item : null };
+};
 
 export default function App() {
-  const [activePage, setActivePage] = useState<PageId>(getInitialPage);
-  const [selectedProject, setSelectedProject] = useState<ProjetoItem | null>(
-    null
-  );
-  const [contatoAssunto, setContatoAssunto] = useState<string>('');
-
-  const navigate = useCallback((page: PageId) => {
-    setActivePage(page);
-    setSelectedProject(null);
-    if (typeof window !== 'undefined') {
-      window.location.hash = page;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }, []);
+  const [pagina, setPagina] = useState<PageId>(() => lerRota().pagina);
+  const [projeto, setProjeto] = useState<string | null>(() => lerRota().projeto);
+  const [assunto, setAssunto] = useState('');
+  const principal = useRef<HTMLElement>(null);
+  const atual = useRef(pagina);
 
   useEffect(() => {
-    const handleHashChange = () => {
-      setActivePage(getInitialPage());
-      window.scrollTo({ top: 0, behavior: 'auto' });
+    const nome = site.navegacao.find((n) => n.id === pagina)?.label;
+    document.title = pagina === 'home' ? `${site.marca} | ${site.subtitulo}` : `${nome} | ${site.marca}`;
+  }, [pagina]);
+
+  useEffect(() => {
+    const mudou = () => {
+      const rota = lerRota();
+      const trocar = () => {
+        flushSync(() => {
+          setPagina(rota.pagina);
+          setProjeto(rota.projeto);
+        });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        principal.current?.focus({ preventScroll: true });
+      };
+      if (rota.pagina === atual.current) {
+        setProjeto(rota.projeto);
+        return;
+      }
+      atual.current = rota.pagina;
+      if (document.startViewTransition && !menosMovimento()) document.startViewTransition(trocar);
+      else trocar();
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('hashchange', mudou);
+    return () => window.removeEventListener('hashchange', mudou);
   }, []);
 
-  const handleRequestWithSubject = useCallback(
-    (subject: string) => {
-      setContatoAssunto(subject);
-      navigate('contato');
-    },
-    [navigate]
-  );
+  const navegar = useCallback((p: PageId) => {
+    if (atual.current === p) window.scrollTo({ top: 0, behavior: menosMovimento() ? 'instant' : 'smooth' });
+    else window.location.hash = p;
+  }, []);
+
+  const abrirProjeto = useCallback((id: string) => {
+    setProjeto(id);
+    if (atual.current === 'projetos') history.replaceState(null, '', `#projetos/${id}`);
+  }, []);
+
+  const fecharProjeto = useCallback(() => {
+    setProjeto(null);
+    // o fechamento chega depois de uma troca de página; só limpa se o endereço ainda for o do projeto
+    if (window.location.hash.startsWith('#projetos/')) history.replaceState(null, '', '#projetos');
+  }, []);
+
+  const pedir = useCallback((texto: string) => {
+    setAssunto(texto);
+    setProjeto(null);
+    window.location.hash = 'contato';
+  }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-canvas text-ink">
-      <Header site={siteData} activePage={activePage} onNavigate={navigate} />
-
-      <main className="flex-1">
-        {activePage === 'home' && (
-          <HomePage
-            data={homeData}
-            projetos={projetosData}
-            onNavigate={navigate}
-            onSelectProject={setSelectedProject}
-          />
+    <>
+      <a className="pular" href="#conteudo" onClick={(e) => { e.preventDefault(); principal.current?.focus(); }}>Ir para o conteúdo</a>
+      <Topo site={site} pagina={pagina} onNavegar={navegar} />
+      <main id="conteudo" ref={principal} tabIndex={-1}>
+        {pagina === 'home' && (
+          <HomePage dados={home} projetos={projetos} colecoes={colecoes} politica={politica} onNavegar={navegar} onProjeto={abrirProjeto} />
         )}
-
-        {activePage === 'espaco' && (
-          <EspacoPage data={espacoData} onNavigate={navigate} />
+        {pagina === 'espaco' && <EspacoPage dados={espaco} onNavegar={navegar} />}
+        {pagina === 'projetos' && <ProjetosPage projetos={projetos} onAbrir={abrirProjeto} />}
+        {pagina === 'colecoes' && (
+          <ColecoesPage dados={colecoes} onPedir={(c) => pedir(`Montei uma combinação no site: ${c}.`)} />
         )}
-
-        {activePage === 'projetos' && (
-          <ProjetosPage
-            projetos={projetosData}
-            onSelectProject={setSelectedProject}
-          />
-        )}
-
-        {activePage === 'colecoes' && (
-          <ColecoesPage
-            colecoes={colecoesData}
-            onRequestMaterial={handleRequestWithSubject}
-          />
-        )}
-
-        {activePage === 'politica' && (
-          <PoliticaPage data={politicaData} onNavigate={navigate} />
-        )}
-
-        {activePage === 'contato' && (
-          <ContatoPage site={siteData} assuntoInicial={contatoAssunto} />
-        )}
+        {pagina === 'politica' && <PoliticaPage dados={politica} onNavegar={navegar} />}
+        {pagina === 'contato' && <ContatoPage site={site} assunto={assunto} />}
       </main>
-
-      <Footer site={siteData} onNavigate={navigate} />
-
-      <ProjectModal
-        projeto={selectedProject}
-        onClose={() => setSelectedProject(null)}
-        onRequestProject={handleRequestWithSubject}
+      <Rodape site={site} onNavegar={navegar} />
+      <ProjetoDialogo
+        projeto={projetos.find((p) => p.id === projeto) ?? null}
+        onFechar={fecharProjeto}
+        onPedir={(t) => pedir(`Gostei do projeto ${t} e quero algo nessa linha.`)}
       />
-    </div>
+    </>
   );
 }

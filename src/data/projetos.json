@@ -1,122 +1,127 @@
 [
   {
-    "id": "sala-de-revista",
-    "slug": "sala-de-revista",
-    "titulo": "Sala de Revista",
-    "categoria": "Salas",
-    "ano": "2026",
-    "local": "Campolim, Sorocaba",
-    "area": "48 m²",
-    "destaque": true,
-    "imagemCapa": "/src/assets/images/hero_sala_planejada_1797950598343.jpg",
+    "id": "cozinha-dos-sonhos",
+    "titulo": "Cozinha dos sonhos",
+    "categoria": "Cozinhas",
+    "porta": "noce",
     "galeria": [
-      "/src/assets/images/hero_sala_planejada_1797950598343.jpg",
-      "/src/assets/images/espaco_showroom_loja_1797950600636.jpg"
+      {
+        "src": "/fotos/cozinha-sonhos-1.webp",
+        "alt": "Cozinha com ilha central de madeira e armários claros"
+      },
+      {
+        "src": "/fotos/cozinha-sonhos-2.webp",
+        "alt": "Bancada preta com LED e portas de vidro refletivo"
+      },
+      {
+        "src": "/fotos/cozinha-sonhos-3.webp",
+        "alt": "Detalhe da porta de vidro com copos iluminados"
+      }
     ],
-    "resumo": "Painel ripado piso-teto em Freijó com iluminação linear quente e aparador flutuante em laca neutra.",
-    "descricaoCompleta": "Um living projetado para ampliar a luz natural e valorizar a arquitetura em concreto aparente. O painel ripado contínuo esconde portas técnicas e toda a infraestrutura de automação e áudio, enquanto o aparador suspenso em tom Nude fosco traz leveza e respiro visual junto ao sofá modular.",
-    "materiais": ["Freijó Natural", "Laca Nude Fosca", "Travertino", "LED 2700K Embutido"],
-    "prazoExecucao": "30 dias corridos",
-    "clienteTipo": "Residencial"
+    "resumo": "Uma ilha que organiza o trabalho e a conversa sem travar a circulação.",
+    "descricao": [
+      "O pedido era uma ilha central que juntasse preparo e convivência sem comprometer a passagem. Depois de estudar vários layouts, chegamos ao equilíbrio.",
+      "A cozinha ganhou torre de eletros, iluminação em LED, portas de vidro reflecta e armazenamento até o teto."
+    ]
   },
   {
-    "id": "cozinha-dos-sonhos",
-    "slug": "cozinha-dos-sonhos",
-    "titulo": "Cozinha dos Sonhos",
-    "categoria": "Cozinhas",
-    "ano": "2026",
-    "local": "Jardim Santa Rosália, Sorocaba",
-    "area": "26 m²",
-    "destaque": true,
-    "imagemCapa": "/src/assets/images/projeto_cozinha_sonhos_1797950598308.jpg",
+    "id": "sala-de-revista",
+    "titulo": "Sala de revista",
+    "categoria": "Salas",
+    "porta": "grafite",
     "galeria": [
-      "/src/assets/images/projeto_cozinha_sonhos_1797950598308.jpg",
-      "/src/assets/images/projeto_area_gourmet_1797950599692.jpg"
+      {
+        "src": "/fotos/sala-revista-1.webp",
+        "alt": "Sala com painel ripado contínuo da parede ao teto"
+      },
+      {
+        "src": "/fotos/sala-revista-2.webp",
+        "alt": "Mesa de jantar junto à janela"
+      },
+      {
+        "src": "/fotos/sala-revista-3.webp",
+        "alt": "Encontro do painel de madeira com a porta embutida"
+      }
     ],
-    "resumo": "Equilíbrio entre módulos inferiores em Grafite fosco, nichos em Freijó iluminados e ilha em Mármore Carrara.",
-    "descricaoCompleta": "Criada para quem gosta de cozinhar recebendo amigos. A marcenaria sem puxadores aparentes valoriza os planos contínuos em MDF Grafite, aquecidos pelo volume superior amadeirado com prateleiras retroiluminadas e torre de eletrodomésticos perfeitamente embutida.",
-    "materiais": ["Grafite Fosco", "Freijó", "Mármore Carrara", "Ferragens Soft-Close"],
-    "prazoExecucao": "30 dias corridos",
-    "clienteTipo": "Residencial"
+    "resumo": "O ripado sobe a parede, vira no teto e aquece a sala inteira.",
+    "descricao": [
+      "A ideia era devolver vida a uma sala que merecia mais. O painel ripado se estende até o teto e dá altura e ordem ao ambiente.",
+      "A marcenaria respeita a arquitetura que já existia. As portas somem dentro do painel."
+    ]
   },
   {
     "id": "projeto-gf",
-    "slug": "projeto-gf",
-    "titulo": "Projeto G&F",
-    "categoria": "Dormitórios",
-    "ano": "2025",
-    "local": "Condomínio Ibiti, Sorocaba",
-    "area": "32 m²",
-    "destaque": true,
-    "imagemCapa": "/src/assets/images/projeto_dormitorio_suite_1797950599649.jpg",
+    "titulo": "G&F",
+    "categoria": "Cozinhas",
+    "porta": "salvia",
     "galeria": [
-      "/src/assets/images/projeto_dormitorio_suite_1797950599649.jpg",
-      "/src/assets/images/espaco_showroom_loja_1797950600636.jpg"
+      {
+        "src": "/fotos/gf-2.webp",
+        "alt": "Balcão branco com banquetas de fibra e cozinha ao fundo"
+      },
+      {
+        "src": "/fotos/gf-1.webp",
+        "alt": "Bancada preta com armários brancos de puxador redondo"
+      },
+      {
+        "src": "/fotos/gf-3.webp",
+        "alt": "Balcão com nicho para eletros e portas em moldura"
+      },
+      {
+        "src": "/fotos/gf-4.webp",
+        "alt": "Detalhe das gavetas e dos puxadores pretos"
+      }
     ],
-    "resumo": "Suíte serena com armários piso-teto revestidos em Linho, perfis em bronze e cabeceira em Noce iluminada.",
-    "descricaoCompleta": "Pensada como um refúgio silencioso de descanso. Os armários de grandes dimensões trazem acabamento têxtil Linho emoldurado por perfis finos de alumínio escovado, criando leveza mesmo com alto volume de armazenamento. A cabeceira baixa em Noce recebe iluminação indireta dimmerizável.",
-    "materiais": ["Linho", "Noce", "Alumínio Bronze", "LED Quente Indireto"],
-    "prazoExecucao": "30 dias corridos",
-    "clienteTipo": "Residencial"
+    "resumo": "Cozinha social de base branca, feita para conversar com a sala.",
+    "descricao": [
+      "Uma cozinha leve e prática, com base branca, puxadores discretos e decoração sutil.",
+      "O projeto nasceu da parceria com os moradores, ouvidos do começo ao fim."
+    ]
   },
   {
     "id": "projeto-br",
-    "slug": "projeto-br",
-    "titulo": "Projeto B&R",
-    "categoria": "Escritórios",
-    "ano": "2025",
-    "local": "Alto da Boa Vista, Sorocaba",
-    "area": "19 m²",
-    "destaque": true,
-    "imagemCapa": "/src/assets/images/projeto_escritorio_executivo_1797950599470.jpg",
+    "titulo": "B&R",
+    "categoria": "Casa completa",
+    "porta": "amendola",
     "galeria": [
-      "/src/assets/images/projeto_escritorio_executivo_1797950599470.jpg",
-      "/src/assets/images/hero_sala_planejada_1797950598343.jpg"
+      {
+        "src": "/fotos/br-1.webp",
+        "alt": "Rack de madeira com frentes claras visto em perspectiva"
+      },
+      {
+        "src": "/fotos/br-2.webp",
+        "alt": "Móvel suspenso de canto curvo"
+      }
     ],
-    "resumo": "Escritório executivo em Pau-Ferro com bancada em balanço, estante retroiluminada e cristaleiras fumê.",
-    "descricaoCompleta": "Um home office que une concentração e elegância atemporal. A bancada em balanço junto à janela maximiza a vista para o jardim e esconde réguas de energia embutidas. Ao fundo, a estante combina nichos abertos com iluminação linear e portas vitrine em vidro fumê.",
-    "materiais": ["Pau-Ferro", "Grafite", "Vidro Fumê", "Perfil Champagne"],
-    "prazoExecucao": "30 dias corridos",
-    "clienteTipo": "Corporativo / Residencial"
+    "resumo": "A casa inteira de um casal que trocou a capital pelo interior.",
+    "descricao": [
+      "Demandas claras desde o início permitiram desenhar a casa completa, com a cozinha como centro.",
+      "Na sala, o revestimento 3D da parede da TV já existia. Decidimos não fazer painel e valorizar o que estava lá."
+    ]
   },
   {
     "id": "projeto-fers",
-    "slug": "projeto-fers",
-    "titulo": "Projeto Fers",
-    "categoria": "Áreas Gourmet",
-    "ano": "2026",
-    "local": "Fazenda Imperial, Sorocaba",
-    "area": "54 m²",
-    "destaque": true,
-    "imagemCapa": "/src/assets/images/projeto_area_gourmet_1797950599692.jpg",
+    "titulo": "Fers",
+    "categoria": "Dormitórios",
+    "porta": "freijo",
     "galeria": [
-      "/src/assets/images/projeto_area_gourmet_1797950599692.jpg",
-      "/src/assets/images/projeto_cozinha_sonhos_1797950598308.jpg"
+      {
+        "src": "/fotos/fers-1.webp",
+        "alt": "Cabeceira com armários aéreos e nicho sobre a cama"
+      },
+      {
+        "src": "/fotos/fers-2.webp",
+        "alt": "Criado-mudo suspenso junto ao painel amadeirado"
+      },
+      {
+        "src": "/fotos/fers-3.webp",
+        "alt": "Banheiro com espelho iluminado e prateleira"
+      }
     ],
-    "resumo": "Área gourmet integrada com adega iluminada, ilha em Beton e marcenaria combinando Sálvia e madeira clara.",
-    "descricaoCompleta": "Desenvolvida para celebrar encontros de fim de semana com fluidez entre o interior e o jardim. A paleta combina MDF Sálvia profundo, lâmina natural de Amêndola e bancada monolítica em acabamento Beton, arrematados por adega climatizada com fechamento em vidro e LED quente.",
-    "materiais": ["Sálvia", "Amêndola", "Beton", "Vidro Temperado"],
-    "prazoExecucao": "30 dias corridos",
-    "clienteTipo": "Residencial"
-  },
-  {
-    "id": "showroom-sorocaba",
-    "slug": "showroom-sorocaba",
-    "titulo": "Showroom Sala Sob Medida",
-    "categoria": "Salas",
-    "ano": "2025",
-    "local": "Centro, Sorocaba",
-    "area": "120 m²",
-    "destaque": false,
-    "imagemCapa": "/src/assets/images/espaco_showroom_loja_1797950600636.jpg",
-    "galeria": [
-      "/src/assets/images/espaco_showroom_loja_1797950600636.jpg",
-      "/src/assets/images/hero_sala_planejada_1797950598343.jpg"
-    ],
-    "resumo": "Nossa própria sede: divisórias translúcidas, mesa de criação monolítica e biblioteca vertical de acabamentos.",
-    "descricaoCompleta": "Concebido para traduzir a identidade da marca na prática. A organização minimalista privilegia a textura dos materiais e o conforto acústico, criando um ambiente acolhedor para apresentações executivas, escolhas de moodboards e revisões técnicas.",
-    "materiais": ["Concreto", "Freijó", "Vidro Jateado", "Marfim Friso"],
-    "prazoExecucao": "Espaço permanente",
-    "clienteTipo": "Institucional"
+    "resumo": "Cada centímetro em volta da cama virou lugar para guardar.",
+    "descricao": [
+      "Marcenaria sob medida para aproveitar o espaço sem pesar, com soluções que acolhem e organizam o dia.",
+      "O resultado é prático e tem a cara de quem mora ali."
+    ]
   }
 ]

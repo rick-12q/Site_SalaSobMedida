@@ -1,74 +1,125 @@
 {
-  "hero": {
-    "etiqueta": "Sorocaba · Arquitetura de Interiores & Planejados",
-    "titulo": "Ambientes pensados no ritmo exato de quem habita",
-    "descricao": "Desenvolvemos salas, cozinhas, dormitórios, escritórios e áreas gourmet sob medida, unindo precisão construtiva, iluminação integrada e curadoria refinada de materiais.",
-    "imagemFundo": "/src/assets/images/hero_sala_planejada_1797950598343.jpg",
-    "imagemAlt": "Sala de estar planejada com painel ripado em madeira freijó, iluminação LED embutida e aparador minimalista",
-    "ctaPrimario": "Explorar Projetos",
-    "ctaSecundario": "Conhecer O Espaço",
-    "notaRodape": "Entrega em 30 dias corridos após aprovação executiva"
-  },
-  "indicadores": [
-    {
-      "valor": "30 dias",
-      "rotulo": "Entrega Expressa",
-      "detalhe": "Prazo corrido após aprovação do projeto executivo"
-    },
-    {
-      "valor": "5 anos",
-      "rotulo": "Garantia em MDF",
-      "detalhe": "Cobertura estrutural para todos os módulos fabricados"
-    },
-    {
-      "valor": "90 dias",
-      "rotulo": "Garantia em Ferragens",
-      "detalhe": "Com suporte técnico presencial para ajustes"
-    },
-    {
-      "valor": "18+",
-      "rotulo": "Padrões em Curadoria",
-      "detalhe": "Madeiras, pedras, foscos e tecidos combináveis"
-    }
-  ],
-  "manifesto": {
-    "etiqueta": "Nossa Filosofia",
-    "titulo": "O luxo silencioso mora no encaixe preciso e no material verdadeiro",
-    "paragrafos": [
-      "Na Sala Sob Medida, cada projeto nasce de uma escuta atenta antes do primeiro traço. Observamos como a luz entra pela manhã, como os encontros acontecem ao redor da ilha e qual textura traz serenidade ao fim do dia.",
-      "Combinamos o rigor técnico da engenharia de mobiliário com a sensibilidade estética de um estúdio de interiores. Cada setor — projeto, fabricação, montagem e pós-venda — acompanha a obra com transparência e cuidado contínuo."
+  "travessia": {
+    "titulo": [
+      "Entre.",
+      "A sala é sob medida."
     ],
-    "cta": "Visitar nosso showroom"
+    "descricao": "Móveis planejados em Sorocaba, do primeiro desenho à montagem.",
+    "convite": "Role para entrar",
+    "cenas": [
+      {
+        "imagem": "/fotos/loja-neon.webp",
+        "alt": "Fachada interna da loja com o letreiro luminoso da Sala Sob Medida e a cozinha do showroom ao fundo",
+        "legenda": "Nossa loja",
+        "inicio": {
+          "largo": [
+            0.5,
+            0.42
+          ],
+          "alto": [
+            0.34,
+            0.5
+          ]
+        },
+        "alvo": {
+          "x": 0.319,
+          "y": 0.538,
+          "escala": 0.51
+        },
+        "passagem": "aproximar"
+      },
+      {
+        "imagem": "/fotos/loja-cozinha.webp",
+        "alt": "Cozinha do showroom com armários verde-sálvia e azulejo branco",
+        "legenda": "A cozinha do showroom",
+        "alvo": {
+          "x": 0.665,
+          "y": 0.1,
+          "escala": 0.33
+        },
+        "passagem": "porta",
+        "porta": [
+          0.497,
+          0.0,
+          0.838,
+          0.175
+        ]
+      },
+      {
+        "imagem": "/fotos/cozinha-sonhos-1.webp",
+        "alt": "Cozinha planejada com ilha de madeira, torre de eletros e armários claros",
+        "legenda": "Cozinha dos sonhos",
+        "projeto": "cozinha-dos-sonhos",
+        "alvo": {
+          "x": 0.761,
+          "y": 0.51,
+          "escala": 0.35
+        },
+        "passagem": "aproximar"
+      },
+      {
+        "imagem": "/fotos/cozinha-sonhos-2.webp",
+        "alt": "Bancada da mesma cozinha vista de perto, com LED sob os armários",
+        "legenda": "Cozinha dos sonhos",
+        "projeto": "cozinha-dos-sonhos",
+        "alvo": {
+          "x": 0.725,
+          "y": 0.265,
+          "escala": 0.33
+        },
+        "passagem": "porta",
+        "porta": [
+          0.47,
+          0.175,
+          0.982,
+          0.357
+        ]
+      },
+      {
+        "imagem": "/fotos/sala-revista-1.webp",
+        "alt": "Sala com painel ripado que sobe da parede para o teto, iluminado por linhas de LED",
+        "legenda": "Sala de revista",
+        "projeto": "sala-de-revista",
+        "alvo": {
+          "x": 0.638,
+          "y": 0.507,
+          "escala": 0.42
+        },
+        "passagem": "aproximar"
+      },
+      {
+        "imagem": "/fotos/sala-revista-2.webp",
+        "alt": "Mesa de jantar junto à janela, com vista para a cidade",
+        "legenda": "Sala de revista",
+        "projeto": "sala-de-revista",
+        "alvo": {
+          "x": 0.73,
+          "y": 0.52,
+          "escala": 0.3
+        },
+        "passagem": "luz"
+      }
+    ]
   },
-  "marquise": [
-    "Salas de Estar",
-    "Cozinhas Planejadas",
-    "Dormitórios & Suítes",
-    "Escritórios Executivos",
-    "Áreas Gourmet",
-    "Banheiros Sob Medida"
-  ],
-  "pilares": [
-    {
-      "numero": "01.",
-      "titulo": "Projeto Autoral & Técnico",
-      "descricao": "Desenhos executivos detalhados com furação, pontos elétricos, iluminação linear e ergonomia validados antes da produção."
-    },
-    {
-      "numero": "02.",
-      "titulo": "Curadoria de Acabamentos",
-      "descricao": "Moodboards sensoriais combinando MDF em padrões amadeirados, laqueados foscos, mármores e perfis metálicos delicados."
-    },
-    {
-      "numero": "03.",
-      "titulo": "Execução Supervisionada",
-      "descricao": "Montagem limpa e cronograma acompanhado diretamente por responsáveis de setor até a conferência final no ambiente."
-    }
-  ],
-  "ctaFinal": {
-    "etiqueta": "Atendimento Personalizado",
-    "titulo": "Vamos desenhar o seu próximo ambiente juntos?",
-    "descricao": "Agende uma visita ao nosso showroom no Centro de Sorocaba para sentir texturas, avaliar moodboards ao vivo e iniciar seu projeto sob medida.",
-    "botao": "Agendar Conversa"
+  "abertura": {
+    "titulo": "Dois arquitetos fundaram a loja. A equipe projeta, mede, acompanha a fábrica e supervisiona a montagem.",
+    "link": "Conheça o espaço"
+  },
+  "armario": {
+    "titulo": "Abra as portas",
+    "descricao": "Cada porta guarda um projeto entregue.",
+    "link": "Ver todos os projetos"
+  },
+  "acabamentos": {
+    "titulo": "Seis combinações para começar",
+    "descricao": "São 35 acabamentos. Troque os do móvel e veja o que conversa com a sua casa.",
+    "link": "Montar a minha combinação"
+  },
+  "contato": {
+    "titulo": "Traga a planta. A gente traz as amostras.",
+    "descricao": "No escritório você compara os acabamentos lado a lado, com a peça na mão.",
+    "botao": "Agendar uma visita",
+    "imagem": "/fotos/loja-amostras.webp",
+    "imagemAlt": "Mesa de atendimento da loja com amostras de MDF, pedra e puxadores"
   }
 }

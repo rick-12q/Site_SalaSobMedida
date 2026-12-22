@@ -1,139 +1,53 @@
 import { useMemo, useState } from 'react';
-import { Search, X } from 'lucide-react';
 import type { ProjetoItem } from '../types';
-import { ProjectCard } from '../components/ProjectCard';
-import { Reveal } from '../components/Reveal';
+import { Foto } from '../components/Foto';
+import { useVisto } from '../hooks/useVisto';
+import { arquivo } from '../lib/util';
 
-interface ProjetosPageProps {
-  projetos: ProjetoItem[];
-  onSelectProject: (projeto: ProjetoItem) => void;
+interface Props { projetos: ProjetoItem[]; onAbrir: (id: string) => void }
+
+function Linha({ projeto, onAbrir }: { projeto: ProjetoItem; onAbrir: (id: string) => void }) {
+  const { ref, visto } = useVisto<HTMLLIElement>('0px 0px -28% 0px');
+  return (
+    <li ref={ref} data-visto={visto}>
+      <button type="button" onClick={() => onAbrir(projeto.id)}>
+        <span className="lista__fotos">
+          {projeto.galeria.slice(0, 2).map((f, i) => (
+            <span className="lista__foto" key={f.src}>
+              <Foto src={f.src} alt={f.alt} />
+              <i aria-hidden="true" style={{ backgroundImage: `url(${arquivo(`/texturas/${projeto.porta}.webp`)})`, '--i': i } as React.CSSProperties} />
+            </span>
+          ))}
+        </span>
+        <span className="lista__texto">
+          <strong>{projeto.titulo}</strong>
+          <span>{projeto.categoria}</span>
+          <span className="lista__resumo">{projeto.resumo}</span>
+          <span className="ligacao">Ver o projeto</span>
+        </span>
+      </button>
+    </li>
+  );
 }
 
-export function ProjetosPage({ projetos, onSelectProject }: ProjetosPageProps) {
-  const [categoriaAtiva, setCategoriaAtiva] = useState<string>('Todos');
-  const [busca, setBusca] = useState<string>('');
-
-  const categorias = useMemo(() => {
-    const unicas = Array.from(new Set(projetos.map((p) => p.categoria)));
-    return ['Todos', ...unicas];
-  }, [projetos]);
-
-  const projetosFiltrados = useMemo(() => {
-    const termo = busca.trim().toLowerCase();
-    return projetos.filter((p) => {
-      const combinaCategoria =
-        categoriaAtiva === 'Todos' || p.categoria === categoriaAtiva;
-      if (!combinaCategoria) return false;
-      if (!termo) return true;
-      return (
-        p.titulo.toLowerCase().includes(termo) ||
-        p.local.toLowerCase().includes(termo) ||
-        p.categoria.toLowerCase().includes(termo) ||
-        p.materiais.some((m) => m.toLowerCase().includes(termo))
-      );
-    });
-  }, [projetos, categoriaAtiva, busca]);
+export function ProjetosPage({ projetos, onAbrir }: Props) {
+  const [filtro, setFiltro] = useState('Todos');
+  const categorias = useMemo(() => ['Todos', ...new Set(projetos.map((p) => p.categoria))], [projetos]);
+  const lista = filtro === 'Todos' ? projetos : projetos.filter((p) => p.categoria === filtro);
 
   return (
-    <div className="animate-page-enter pt-24 md:pt-28 pb-24 ambient-grid-light min-h-[85vh]">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-        {/* Cabeçalho */}
-        <header className="max-w-3xl space-y-4 mb-12">
-          <p className="text-xs font-semibold tracking-wider text-accent">
-            Portfólio Completo
-          </p>
-          <h1 className="text-[clamp(2.4rem,4.6vw,4rem)] font-medium text-ink leading-[1.05]">
-            Projetos executados sob medida
-          </h1>
-          <p className="text-base text-ink-soft leading-relaxed">
-            Explore ambientes residenciais e corporativos pensados para unir
-            ergonomia, durabilidade e linguagem atemporal. Clique em qualquer
-            projeto para visualizar a galeria e os acabamentos utilizados.
-          </p>
-        </header>
-
-        {/* Barra de Filtros & Busca com Glassmorphism */}
-        <div className="glass-panel rounded-2xl p-3 sm:p-4 mb-12 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div
-            className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0"
-            role="tablist"
-            aria-label="Filtrar projetos por ambiente"
-          >
-            {categorias.map((cat) => {
-              const ativo = categoriaAtiva === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  role="tab"
-                  aria-selected={ativo}
-                  onClick={() => setCategoriaAtiva(cat)}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
-                    ativo
-                      ? 'bg-obsidian text-white shadow-sm'
-                      : 'text-ink-soft hover:text-ink hover:bg-black/5'
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="relative w-full lg:w-72 shrink-0">
-            <Search className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={busca}
-              onChange={(e) => setBusca(e.target.value)}
-              placeholder="Buscar por projeto, local ou MDF"
-              aria-label="Buscar projetos"
-              className="w-full pl-10 pr-9 py-2.5 rounded-full bg-white/80 border border-black/10 text-sm text-ink placeholder:text-muted/80 focus:border-accent transition-colors"
-            />
-            {busca && (
-              <button
-                type="button"
-                aria-label="Limpar busca"
-                onClick={() => setBusca('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
-          </div>
+    <div className="pagina">
+      <header className="pagina__topo">
+        <h1>Projetos entregues, casa por casa.</h1>
+        <div className="filtro" role="group" aria-label="Filtrar por ambiente">
+          {categorias.map((c) => (
+            <button key={c} type="button" aria-pressed={filtro === c} onClick={() => setFiltro(c)}>{c}</button>
+          ))}
         </div>
-
-        {/* Grade de Projetos */}
-        {projetosFiltrados.length === 0 ? (
-          <div className="glass-panel rounded-3xl p-12 text-center space-y-4">
-            <h2 className="text-2xl font-medium text-ink">
-              Nenhum projeto encontrado
-            </h2>
-            <p className="text-sm text-muted max-w-md mx-auto">
-              Não encontramos resultados para os filtros selecionados. Limpe a
-              busca para visualizar todo o portfólio.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setCategoriaAtiva('Todos');
-                setBusca('');
-              }}
-              className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-obsidian text-white text-xs font-semibold hover:bg-accent transition-colors cursor-pointer"
-            >
-              Mostrar todos os projetos
-            </button>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {projetosFiltrados.map((projeto, idx) => (
-              <Reveal key={projeto.id} delayMs={Math.min(idx * 60, 240)} className="h-full">
-                <ProjectCard projeto={projeto} onSelect={onSelectProject} />
-              </Reveal>
-            ))}
-          </div>
-        )}
-      </div>
+      </header>
+      <ul className="lista">
+        {lista.map((p) => <Linha key={p.id} projeto={p} onAbrir={onAbrir} />)}
+      </ul>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 {
   "name": "Sala Sob Medida",
-  "description": "Portfólio editorial de móveis planejados e arquitetura de interiores sob medida em Sorocaba. Conheça nosso espaço, projetos, coleções de acabamentos e políticas da loja.",
+  "description": "Site da Sala Sob Medida, móveis planejados em Sorocaba.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

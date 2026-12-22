@@ -1,73 +1,71 @@
 {
-  "hero": {
-    "etiqueta": "Showroom · Centro de Sorocaba",
-    "titulo": "Um espaço projetado para experimentar materiais, luz e proporção",
-    "descricao": "Na Rua Capitão José Dias, 280, nosso showroom funciona como uma galeria de arquitetura mobiliária. Aqui você caminha por ambientes reais, compara lâminas sob luz natural e constrói o moodboard ideal ao lado dos nossos projetistas.",
-    "imagem": "/src/assets/images/espaco_showroom_loja_1797950600636.jpg",
-    "imagemAlt": "Interior do showroom Sala Sob Medida com biblioteca de amostras de madeira e pedra, mesa de carvalho e divisórias em vidro fosco"
-  },
-  "historia": {
-    "titulo": "Mais do que uma loja de móveis, um ateliê de convivência e precisão",
-    "paragrafos": [
-      "Projetamos cada metro quadrado do nosso espaço para eliminar a pressa e a dúvida na hora de escolher o mobiliário da casa. Divisórias em vidro jateado garantem privacidade às reuniões sem perder a suavidade da iluminação natural.",
-      "Na parede de curadoria, amostras de Freijó, Pau-Ferro, Linho, Beton, Sálvia e Mármore Carrara ficam dispostas em escala generosa, permitindo testar combinações táteis e cromáticas exatamente como vão se comportar na sua residência."
+  "titulo": "Medidas reais, para casas reais.",
+  "descricao": "O showroom foi planejado no tamanho de uma casa de verdade, para você se sentir na sua.",
+  "imagem": "/fotos/loja-estante.webp",
+  "imagemAlt": "Estante divisória do showroom com nichos de madeira, colunas azul-acinzentadas e plantas",
+  "historia": [
+    "A Sala Sob Medida nasceu de dois arquitetos com áreas de atuação diferentes e mais de dez anos de arquitetura e interiores na equipe.",
+    "O desejo sempre foi criar ambientes de troca e de convívio, no nosso escritório e na casa de quem nos procura."
+  ],
+  "estante": [
+    {
+      "imagem": "/fotos/loja-cozinha.webp",
+      "alt": "Cozinha compacta com frentes sálvia",
+      "texto": "Cozinha em sálvia, com LED sob o armário"
+    },
+    {
+      "imagem": "/fotos/loja-armario.webp",
+      "alt": "Armário aéreo de madeira com nichos abertos",
+      "texto": "Nicho aberto e porta no mesmo veio"
+    },
+    {
+      "imagem": "/fotos/loja-mesa.webp",
+      "alt": "Mesa posta com tampo que imita mármore",
+      "texto": "Mesa com tampo marmorizado"
+    },
+    {
+      "imagem": "/fotos/loja-nichos.webp",
+      "alt": "Nichos iluminados com vasos e livros",
+      "texto": "Nichos com luz embutida"
+    },
+    {
+      "imagem": "/fotos/loja-divisoria.webp",
+      "alt": "Divisória com caixas de madeira perfuradas",
+      "texto": "Divisória que deixa a luz passar"
+    },
+    {
+      "imagem": "/fotos/loja-espelho.webp",
+      "alt": "Coluna da divisória diante de um espelho orgânico",
+      "texto": "Do outro lado, a sala de atendimento"
+    }
+  ],
+  "processo": {
+    "titulo": "Do primeiro desenho ao último ajuste",
+    "etapas": [
+      {
+        "etapa": "Conversa e projeto",
+        "descricao": "Entendemos a rotina da casa e desenhamos o ambiente com você."
+      },
+      {
+        "etapa": "Medição final",
+        "descricao": "Vamos até a obra e conferimos cada medida antes de produzir."
+      },
+      {
+        "etapa": "Projeto executivo",
+        "descricao": "O desenho técnico que vai para a fábrica. Depois que você aprova, começa a contar o prazo de entrega."
+      },
+      {
+        "etapa": "Fábrica e montagem",
+        "descricao": "Acompanhamos a produção e estamos na sua casa durante a instalação."
+      },
+      {
+        "etapa": "Pós-venda",
+        "descricao": "Alguns dias depois da montagem, entramos em contato para saber se ficou como você esperava."
+      }
     ]
   },
-  "ambientesShowroom": [
-    {
-      "numero": "01.",
-      "titulo": "Biblioteca de Materiais & Moodboards",
-      "descricao": "Mais de dezoito padrões principais de MDF, lâminas naturais, vidros canelados e perfis em alumínio bronze para composições exclusivas.",
-      "imagem": "/src/assets/images/espaco_showroom_loja_1797950600636.jpg",
-      "imagemAlt": "Parede iluminada com amostras táteis de madeiras, pedras e lacas foscas",
-      "detalhes": ["Amostras em grande formato", "Iluminação neutra 3000K e 4000K", "Combinação guiada"]
-    },
-    {
-      "numero": "02.",
-      "titulo": "Living Conceito",
-      "descricao": "Painel ripado piso-teto com fita LED oculta e aparador flutuante que demonstram o nivelamento invisível e o cuidado com passagens de fiação.",
-      "imagem": "/src/assets/images/hero_sala_planejada_1797950598343.jpg",
-      "imagemAlt": "Living conceito do showroom em madeira freijó e tons neutros",
-      "detalhes": ["Ripamento sob medida", "Iluminação indireta embutida", "Furação oculta"]
-    },
-    {
-      "numero": "03.",
-      "titulo": "Cozinha Funcional em Escala Real",
-      "descricao": "Teste na prática o amortecimento das gavetas, o alinhamento das frentes em grafite fosco e a ergonomia da ilha em pedra natural.",
-      "imagem": "/src/assets/images/projeto_cozinha_sonhos_1797950598308.jpg",
-      "imagemAlt": "Cozinha planejada funcional com ilha de mármore e módulos grafite",
-      "detalhes": ["Ferragens com amortecimento", "Módulos sem puxador aparente", "Integração de eletros"]
-    }
-  ],
-  "processo": [
-    {
-      "numero": "01.",
-      "etapa": "Briefing & Escuta",
-      "descricao": "Reunião no showroom ou online para compreender rotina, preferências estéticas, necessidades de armazenamento e investimento estimado.",
-      "duracao": "1º encontro"
-    },
-    {
-      "numero": "02.",
-      "etapa": "Estudo & Moodboard",
-      "descricao": "Apresentação da concepção espacial em 3D acompanhada da paleta física de acabamentos, madeiras, pedras e ferragens.",
-      "duracao": "5 a 7 dias úteis"
-    },
-    {
-      "numero": "03.",
-      "etapa": "Projeto Executivo",
-      "descricao": "Medição fina no local, validação de pontos hidráulicos e elétricos, revisão milimétrica e assinatura do termo de produção.",
-      "duracao": "3 a 5 dias úteis"
-    },
-    {
-      "numero": "04.",
-      "etapa": "Fabricação & Montagem",
-      "descricao": "Produção supervisionada com entrega em 30 dias corridos após aprovação executiva e montagem feita por equipe própria.",
-      "duracao": "30 dias corridos"
-    }
-  ],
   "cta": {
-    "titulo": "Agende um café em nosso espaço",
-    "descricao": "Recebemos você com horário reservado para apresentar materiais, revisar plantas e desenhar sua proposta sem compromisso.",
-    "botao": "Marcar Visita"
+    "titulo": "Venha abrir as gavetas",
+    "botao": "Agendar uma visita"
   }
 }

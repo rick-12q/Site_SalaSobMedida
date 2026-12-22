@@ -1,85 +1,54 @@
 {
-  "hero": {
-    "etiqueta": "Transparência & Compromisso",
-    "titulo": "Política da Loja, Garantias e Padrão de Entrega",
-    "descricao": "Cada etapa da Sala Sob Medida é acompanhada por responsáveis dedicados, assegurando previsibilidade de prazo, clareza contratual e cuidado genuíno após a conclusão da montagem."
-  },
-  "destaques": [
+  "titulo": "O combinado, por escrito.",
+  "descricao": "Prazo, garantia e o que acontece depois da montagem.",
+  "marcos": [
     {
       "valor": "30 dias",
-      "titulo": "Entrega Expressa",
-      "resumo": "Confecção e entrega em 30 dias corridos após a aprovação formal do projeto executivo."
-    },
-    {
-      "valor": "5 anos",
-      "titulo": "Garantia em MDF",
-      "resumo": "Cobertura estrutural contra defeitos de fabricação em todos os módulos e painéis em MDF."
+      "titulo": "Entrega",
+      "resumo": "Corridos, a partir da aprovação do projeto executivo."
     },
     {
       "valor": "90 dias",
-      "titulo": "Garantia em Ferragens",
-      "resumo": "Assistência para dobradiças, corrediças e articuladores com visita técnica domiciliar."
+      "titulo": "Garantia das ferragens",
+      "resumo": "Se precisar, um técnico vai até a sua casa."
+    },
+    {
+      "valor": "5 anos",
+      "titulo": "Garantia do MDF",
+      "resumo": "Para todos os produtos de MDF."
     }
   ],
   "clausulas": [
     {
-      "numero": "01.",
-      "titulo": "Entrega Expressa e Cronograma",
-      "resumo": "Nosso fluxo produtivo trabalha com prazos claros e alinhados antes do início da fabricação.",
+      "titulo": "Entrega expressa",
       "itens": [
-        "O prazo estipulado para confecção e entrega é de 30 dias corridos a partir da assinatura e aprovação do projeto executivo final.",
-        "A medição fina em obra é realizada somente após a conclusão de pisos, revestimentos de parede e definições de pontos elétricos e hidráulicos.",
-        "O agendamento da montagem é confirmado previamente com o cliente, respeitando horários de condomínio e acessos."
+        "Produzimos e entregamos em até 30 dias corridos depois que você aprova o projeto executivo.",
+        "O prazo não conta a partir do primeiro desenho nem da medição."
       ]
     },
     {
-      "numero": "02.",
-      "titulo": "Garantia e Assistência Técnica",
-      "resumo": "Materiais selecionados e suporte ágil para preservar a longevidade do seu mobiliário.",
+      "titulo": "Garantia",
       "itens": [
-        "Garantia de 5 anos para todos os produtos e estruturas fabricadas em MDF.",
-        "Garantia de 90 dias para ferragens, corrediças telescópicas, dobradiças e sistemas de amortecimento.",
-        "Em caso de necessidade de regulagem ou verificação, disponibilizamos suporte técnico com visita domiciliar agendada.",
-        "A garantia não cobre danos provocados por infiltração externa, umidade excessiva, produtos químicos abrasivos ou intervenções de terceiros não autorizados."
+        "5 anos para os produtos de MDF.",
+        "90 dias para as ferragens.",
+        "Se algo der problema, enviamos um técnico à sua casa o mais breve possível."
       ]
     },
     {
-      "numero": "03.",
-      "titulo": "Política de Satisfação e Pós-Venda",
-      "resumo": "O atendimento continua mesmo depois que a última porta é alinhada.",
+      "titulo": "Pós-venda",
       "itens": [
-        "Cada fase — projeto, fabricação e montagem — é supervisionada diretamente por responsáveis de setor.",
-        "Alguns dias após a finalização da montagem, nossa equipe realiza um contato de pós-venda para confirmar sua satisfação e verificar cada detalhe.",
-        "Eventuais ajustes finos de alinhamento apontados na vistoria são priorizados em agenda exclusiva."
-      ]
-    },
-    {
-      "numero": "04.",
-      "titulo": "Conservação e Cuidados Recomendados",
-      "resumo": "Orientações simples para manter o acabamento impecável ao longo dos anos.",
-      "itens": [
-        "Utilize apenas pano macio levemente umedecido em água e sabão neutro, secando imediatamente com flanela limpa.",
-        "Evite exposição direta e contínua à água parada em bordas e bancadas de madeira ou MDF.",
-        "Não utilize álcool concentrado, solventes, esponjas abrasivas ou produtos à base de cloro sobre superfícies foscas ou laqueadas."
+        "Alguns dias depois da montagem, nossa equipe entra em contato para saber se o projeto ficou como você esperava."
       ]
     }
   ],
-  "perguntasFrequentes": [
+  "perguntas": [
     {
-      "pergunta": "Quando começa a contar o prazo de 30 dias corridos?",
-      "resposta": "O prazo inicia imediatamente após a medição técnica final na obra e a assinatura de aprovação do projeto executivo com todos os acabamentos definidos."
+      "pergunta": "Quando começam a contar os 30 dias?",
+      "resposta": "Na aprovação do projeto executivo, que é o desenho técnico final, já com as medidas conferidas na obra."
     },
     {
-      "pergunta": "Vocês atendem somente a cidade de Sorocaba?",
-      "resposta": "Nossa sede está localizada no Centro de Sorocaba, mas também avaliamos projetos em condomínios e cidades próximas da região mediante consulta de agenda."
-    },
-    {
-      "pergunta": "Como acionar a assistência técnica dentro do período de garantia?",
-      "resposta": "Basta enviar uma mensagem para nosso WhatsApp oficial (15) 98833-0769 ou e-mail contato@salasobmedida.com.br com fotos e breve descrição para agendarmos a visita técnica."
-    },
-    {
-      "pergunta": "É possível alterar cores ou acabamentos depois de aprovar o executivo?",
-      "resposta": "Alterações podem ser solicitadas antes da liberação do pedido para corte e produção. Após essa etapa, eventuais mudanças são reavaliadas junto à fábrica."
+      "pergunta": "Como aciono a garantia?",
+      "resposta": "Mande uma mensagem no WhatsApp (15) 98833-0769 ou um e-mail para contato@salasobmedida.com.br. Fotos ajudam a adiantar a visita do técnico."
     }
   ]
 }
