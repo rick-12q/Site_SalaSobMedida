@@ -6,15 +6,12 @@ interface Props { site: SiteData; pagina: PageId; onNavegar: (p: PageId) => void
 export function Topo({ site, pagina, onNavegar }: Props) {
   const [aberto, setAberto] = useState(false);
   const [escondido, setEscondido] = useState(false);
-  const [sobreFoto, setSobreFoto] = useState(pagina === 'home');
   const botao = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     let antes = window.scrollY;
     const ler = () => {
       const y = window.scrollY;
-      const capa = document.querySelector<HTMLElement>('.travessia');
-      setSobreFoto(!!capa && y < capa.offsetTop + capa.offsetHeight - window.innerHeight * 1.15);
       if (Math.abs(y - antes) > 6) {
         setEscondido(y > antes && y > 160);
         antes = y;
@@ -22,11 +19,7 @@ export function Topo({ site, pagina, onNavegar }: Props) {
     };
     ler();
     window.addEventListener('scroll', ler, { passive: true });
-    window.addEventListener('resize', ler);
-    return () => {
-      window.removeEventListener('scroll', ler);
-      window.removeEventListener('resize', ler);
-    };
+    return () => window.removeEventListener('scroll', ler);
   }, [pagina]);
 
   useEffect(() => {
@@ -63,7 +56,7 @@ export function Topo({ site, pagina, onNavegar }: Props) {
   };
 
   return (
-    <header className="topo" data-escondido={escondido && !aberto} data-sobre-foto={sobreFoto} data-aberto={aberto}>
+    <header className="topo" data-escondido={escondido && !aberto} data-aberto={aberto}>
       <a className="marca" href="#home" onClick={ir('home')} aria-label={`${site.marca}, página inicial`}>
         <b>sala</b>
         <span>sob medida</span>

@@ -21,7 +21,7 @@ export function EspacoPage({ onNavegar }: Props) {
 
       <section className="estante" aria-label="Ambientes do showroom">
         {dados.estante.map((n) => (
-          <figure key={n.imagem} tabIndex={0}>
+          <figure key={n.imagem}>
             <Foto src={n.imagem} alt={n.alt} />
             <figcaption>{n.texto}</figcaption>
           </figure>
@@ -42,7 +42,7 @@ export function EspacoPage({ onNavegar }: Props) {
 
       <section className="fecho">
         <h2>{dados.cta.titulo}</h2>
-        <button type="button" className="botao botao--claro" onClick={() => onNavegar('contato')}>{dados.cta.botao}</button>
+        <button type="button" className="botao" onClick={() => onNavegar('contato')}>{dados.cta.botao}</button>
       </section>
     </>
   );

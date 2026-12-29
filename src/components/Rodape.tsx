@@ -31,7 +31,6 @@ export function Rodape({ site, onNavegar }: Props) {
           <a href={site.redesSociais.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
         </nav>
       </div>
-      <p className="rodape__marca" aria-hidden="true">sala sob medida</p>
       <div className="rodape__fim">
         <span>© {new Date().getFullYear()} {site.marca}</span>
         <span>

@@ -82,14 +82,12 @@ if (espaco) {
 }
 const home = ler('home.json');
 if (home) {
-  conferirArquivo('home.json, contato', home.contato.imagem);
-  for (const c of home.travessia.cenas) {
-    if (c.video) for (const v of ['largo', 'alto']) for (const e of ['mp4', 'webp']) conferirArquivo(`home.json, cena "${c.legenda}"`, `/videos/${c.video}-${v}.${e}`);
-    else conferirArquivo(`home.json, cena "${c.legenda}"`, c.imagem);
-    if (c.projeto && !ids.has(c.projeto)) erros.push(`home.json, cena "${c.legenda}": o projeto "${c.projeto}" não existe.`);
-  }
+  conferirArquivo('home.json, capa', home.capa.imagem);
+  conferirArquivo('home.json, acabamentos', home.acabamentos.imagem);
 }
-['site.json', 'politica.json', 'contato.json', 'projetos-pagina.json'].forEach(ler);
+const pagina = ler('projetos-pagina.json');
+if (pagina && !['armario', 'lista'].includes(pagina.abrirCom)) erros.push('projetos-pagina.json: "abrirCom" aceita armario ou lista.');
+['site.json', 'politica.json', 'contato.json'].forEach(ler);
 
 avisos.forEach((a) => console.log(`  aviso  ${a}`));
 if (erros.length) {

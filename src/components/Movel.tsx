@@ -14,12 +14,6 @@ export const pintura = (a: Acabamento): React.CSSProperties => ({
   ...(a.foto ? { backgroundSize: 'cover', backgroundBlendMode: 'normal' } : {}),
 });
 
-/** Verdadeiro quando o acabamento pede letra branca por cima. */
-export const escuro = (a: Acabamento) => {
-  const n = parseInt(a.cor.replace('#', ''), 16);
-  return ((n >> 16) & 255) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114 < 126;
-};
-
 interface Props { cores: Record<Parte, Acabamento>; ativa?: Parte; onParte?: (p: Parte) => void }
 
 /** Aparador em elevação. As frentes abrem ao passar o mouse e recebem o acabamento escolhido. */

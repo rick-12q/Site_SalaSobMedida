@@ -50,7 +50,7 @@ export function ProjetoDialogo({ projeto, onFechar, onPedir }: Props) {
               <p className="projeto__categoria">{projeto.ambiente}</p>
               {projeto.texto.map((p) => <p key={p}>{p}</p>)}
             </div>
-            <button type="button" className="botao botao--claro" onClick={() => onPedir(projeto.titulo)}>{textos.botao}</button>
+            <button type="button" className="botao" onClick={() => onPedir(projeto.titulo)}>{textos.botao}</button>
           </div>
           <div className="projeto__fotos">
             <div className="projeto__trilho" ref={trilho} tabIndex={0} role="group" aria-label={`Fotos e vídeo do projeto ${projeto.titulo}`}>

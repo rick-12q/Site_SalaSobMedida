@@ -13,35 +13,13 @@ export interface SiteData {
   credito: { texto: string; nome: string; url: string };
 }
 
-/**
- * Uma parada da travessia da capa. Nas medidas, a largura da cena vale 1 e a altura
- * de um vídeo em pé vale 1,78. O guia está em src/data/README.md.
- */
-export interface CenaTravessia {
-  /** Nome base em public/videos. */
-  video?: string;
-  /** Usada quando a cena é uma foto. */
-  imagem?: string;
-  alt: string;
-  legenda: string;
-  projeto?: string;
-  /** Altura em que começa o recorte horizontal do vídeo. */
-  topo?: number;
-  /** Centro do enquadramento quando a cena começa. */
-  foco?: number[];
-  /** Onde a próxima cena se encaixa. `em` é o mesmo ponto visto na próxima cena. */
-  alvo: { x: number; y: number; escala: number; em?: number[] };
-  passagem: 'aproximar' | 'porta' | 'luz';
-  porta?: number[];
-}
-
 export interface HomeData {
-  travessia: { titulo: string[]; descricao: string; convite: string; pular: string; verProjeto: string; cenas: CenaTravessia[] };
+  capa: { titulo: string; descricao: string; botao: string; imagem: string; imagemAlt: string };
   abertura: { titulo: string; link: string };
-  armario: { titulo: string; descricao: string; link: string; quantidade: number };
+  projetos: { titulo: string; link: string; quantidade: number };
+  acabamentos: { titulo: string; descricao: string; link: string; imagem: string; imagemAlt: string };
   politicaLink: string;
-  acabamentos: { titulo: string; descricao: string; link: string };
-  contato: { titulo: string; descricao: string; botao: string; imagem: string; imagemAlt: string };
+  contato: { titulo: string; botao: string };
 }
 
 export interface FotoItem { arquivo: string; descricao: string }
@@ -73,6 +51,8 @@ export interface ProjetoItem {
 }
 
 export interface ProjetosPagina {
+  /** Como a página abre: o armário em 3D ou direto na lista. */
+  abrirCom: 'armario' | 'lista';
   titulo: string; descricao: string; entrar: string; verLista: string; voltarArmario: string; tituloLista: string;
   filtroTodos: string; verProjeto: string; fechar: string; botao: string;
   final: { titulo: string; botao: string };

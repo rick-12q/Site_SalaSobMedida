@@ -22,6 +22,6 @@
     { "arquivo": "/fotos/gf-11.webp", "descricao": "Sofá diante do balcão verde" },
     { "arquivo": "/fotos/gf-12.webp", "descricao": "Detalhe da estante de livros" }
   ],
-  "mostrarNaHome": true,
+  "mostrarNaHome": false,
   "rascunho": false
 }

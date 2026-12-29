@@ -1,6 +1,6 @@
 import type { PageId } from '../types';
 import { politica as dados } from '../lib/conteudo';
-import { Trena } from '../components/Trena';
+import { Marcos } from '../components/Marcos';
 
 interface Props { onNavegar: (p: PageId) => void }
 
@@ -11,7 +11,7 @@ export function PoliticaPage({ onNavegar }: Props) {
         <h1>{dados.titulo}</h1>
         <p>{dados.descricao}</p>
       </header>
-      <Trena marcos={dados.marcos} />
+      <Marcos marcos={dados.marcos} />
       <div className="clausulas">
         {dados.clausulas.map((c) => (
           <section key={c.titulo}>

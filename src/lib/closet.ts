@@ -18,7 +18,7 @@ const ALTURA = 2.6;
 const MODULO = 2.6;
 const PRIMEIRO = -2.3;
 const PORTA = { largura: 1.3, altura: 2.5 };
-const PAPEL = '#eceeea';
+const PAPEL = '#f7f8f6';
 
 interface Pose { p: number; x: number; y: number; z: number; giro: number; dx: number; dy: number }
 

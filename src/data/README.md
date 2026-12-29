@@ -7,7 +7,7 @@ Tudo o que é texto, foto, projeto ou acabamento está nesta pasta. Você não p
 | Um projeto | `projetos/` (um arquivo por projeto) |
 | Acabamentos e combinações | `colecoes.json` |
 | Telefone, endereço, horários, redes, crédito | `site.json` |
-| Textos da home e a visita da capa | `home.json` |
+| Textos e fotos da home | `home.json` |
 | Página O espaço | `espaco.json` |
 | Prazo, garantias e perguntas | `politica.json` |
 | Textos do formulário | `contato.json` |
@@ -24,7 +24,7 @@ Tudo o que é texto, foto, projeto ou acabamento está nesta pasta. Você não p
 {
   "titulo": "Cozinha da Ana",
   "ambiente": "Cozinhas",
-  "resumo": "Uma frase que aparece na lista e atrás da porta.",
+  "resumo": "Uma frase que aparece no armário.",
   "texto": ["Primeiro parágrafo.", "Segundo parágrafo."],
   "acabamentoDaPorta": "Sálvia",
   "video": "/videos/cozinha-ana.mp4",
@@ -37,11 +37,11 @@ Tudo o que é texto, foto, projeto ou acabamento está nesta pasta. Você não p
 }
 ```
 
-- **`fotos`**: as três primeiras aparecem no armário, e a primeira é a maior. Use fotos quadradas. A `descricao` é lida para quem não enxerga a imagem.
+- **`fotos`**: as três primeiras aparecem no armário. A primeira é a maior, e é ela que vai para a home e para a lista. Use fotos quadradas. A `descricao` é lida para quem não enxerga a imagem.
 - **`video`** (opcional): arquivo `.mp4` em `public/videos` ou um endereço `https`. Aparece depois da primeira foto e toca sem som. Prefira até 10 MB. Sem vídeo, apague a linha.
 - **`ambiente`**: aparece na ficha do projeto. Um nome novo cria um filtro novo na versão em lista.
-- **`acabamentoDaPorta`**: qualquer nome da lista de `colecoes.json`. Veste as gavetas do canto do projeto e a porta dele na home.
-- **`mostrarNaHome`**: `false` deixa o projeto só na página Projetos. A home mostra até a `quantidade` definida em `home.json`, no bloco `armario`.
+- **`acabamentoDaPorta`**: qualquer nome da lista de `colecoes.json`. Veste as gavetas do canto do projeto no armário.
+- **`mostrarNaHome`**: `false` deixa o projeto só na página Projetos. A home mostra até a `quantidade` definida em `home.json`, no bloco `projetos`.
 - **`rascunho`**: `true` esconde o projeto sem apagar.
 
 Para remover, apague o arquivo. Para mudar a ordem, troque o número no nome.
@@ -81,12 +81,16 @@ Rode `npm run conferir`. Ele aponta o arquivo e o problema em português. O mesm
 
 Regra que resolve quase tudo: vírgula entre os itens, **sem** vírgula depois do último.
 
-## Cenas da capa (avançado)
+## Home
 
-`travessia.cenas`, em `home.json`. Legenda e textos podem ser trocados à vontade. Os números posicionam a câmera: a largura da cena vale 1 e a altura de um vídeo em pé vale 1,78.
+Em `home.json`:
 
-- `imagem`: use no lugar de `video` quando a cena é uma foto. A primeira cena é a capa do site.
-- `video`: nome base em `public/videos`. São 4 arquivos: `-largo` e `-alto`, em `.mp4` e `.webp`.
-- `alvo`: onde a próxima cena se encaixa. `x` e `y` são o ponto e `escala` é o tamanho.
-- `passagem`: `aproximar` (mesmo lugar, mais perto), `porta` (entra por um vão) ou `luz` (última cena).
-- `porta`: limites do vão, na ordem esquerda, topo, direita e base.
+- **`capa`**: o título, a frase, o botão e a foto de abertura. Prefira uma foto com pelo menos 1600 px de largura.
+- **`projetos.quantidade`**: quantos projetos aparecem na home. Use número par, para fechar a grade.
+
+## Página Projetos
+
+Em `projetos-pagina.json`, `abrirCom` define como a página abre:
+
+- `"armario"`: o armário em 3D, com o botão para ver em lista.
+- `"lista"`: direto na grade de fotos, a versão mais simples.

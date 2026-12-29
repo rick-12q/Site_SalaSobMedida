@@ -1,7 +1,7 @@
 {
   "titulo": "Nome do projeto",
   "ambiente": "Cozinhas",
-  "resumo": "Uma frase que aparece na lista e atrás da porta.",
+  "resumo": "Uma frase que aparece no armário.",
   "texto": [
     "Primeiro parágrafo.",
     "Segundo parágrafo, se precisar."
